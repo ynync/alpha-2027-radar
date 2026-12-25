@@ -6,7 +6,7 @@
 <title>ALPHA 2027 · 2027 年美股精选标的</title>
 <style>
   :root {
-    --bg: #f5f7fa;
+    --bg: #f6f8fb;
     --surface: #ffffff;
     --subtle: #f1f4f9;
     --border: #e4e9f1;
@@ -34,59 +34,177 @@
     font-size: 14.5px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
   }
   .num { font-family: "Cascadia Mono", "Consolas", "SF Mono", monospace; font-variant-numeric: tabular-nums; }
 
-  /* ===== 全站统一 App Shell：最左侧常驻总目录 + 右侧极简48px薄顶栏 + 主画布 ===== */
-  .app-shell {
-    display: grid;
-    grid-template-columns: 272px minmax(0, 1fr);
-    min-height: 100vh;
-  }
-  @media (max-width: 960px) {
-    .app-shell { grid-template-columns: 1fr; }
-    .left-rail { position: static !important; height: auto !important; border-right: none !important; border-bottom: 1px solid var(--border); }
-  }
+  /* ===== 视图切换 ===== */
+  .screen { display: none; flex: 1; }
+  .screen.active { display: block; }
 
-  /* 左侧全站总目录 */
-  .left-rail {
-    position: sticky; top: 0; height: 100vh; overflow-y: auto;
-    background: var(--surface); border-right: 1px solid var(--border);
-    padding: 16px 12px 36px; display: flex; flex-direction: column;
+  /* ===== 总目录封面页（独立单页设计，提供 A / B 两套完整风格） ===== */
+  .cover-wrap {
+    min-height: calc(100vh - 50px);
+    background: radial-gradient(circle at 82% 12%, #e8effd 0%, #f6f8fb 42%, #f8fafc 100%);
+    padding: 36px 28px 64px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
-  .rail-brand {
-    display: flex; align-items: center; gap: 10px; padding: 4px 8px 16px;
-    border-bottom: 1px solid #f1f5f9; margin-bottom: 12px; cursor: pointer;
+  .cover-inner { width: 100%; max-width: 1120px; }
+  .cover-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    margin-bottom: 44px;
   }
+  .brand-row { display: flex; align-items: center; gap: 11px; }
   .brand-mark {
-    padding: 4px 9px; border-radius: 6px;
+    padding: 4px 10px; border-radius: 6px;
     background: linear-gradient(135deg, #0f172a, #1e3a8a);
-    color: #fff; font-weight: 800; font-size: 12px; letter-spacing: .9px;
+    color: #fff; font-weight: 800; font-size: 12px; letter-spacing: 1px;
   }
-  .brand-title { font-size: 15.5px; font-weight: 800; color: var(--ink); }
+  .cover-top-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
-  .rail-cap {
-    font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: .6px;
-    padding: 10px 10px 5px; display: flex; justify-content: space-between; align-items: center;
+  .style-sw {
+    display: inline-flex; background: #e8edf5; border-radius: 9px; padding: 3px;
   }
-  .rail-nav-btn {
-    width: 100%; text-align: left; border: none; background: transparent;
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    padding: 9px 11px; border-radius: 9px; cursor: pointer;
-    font-size: 14px; font-weight: 700; color: var(--ink-2); margin-bottom: 2px;
+  .style-sw button {
+    border: none; background: transparent; padding: 5px 12px; border-radius: 7px;
+    font-size: 12.5px; font-weight: 700; color: var(--muted); cursor: pointer; transition: all .15s;
+  }
+  .style-sw button.active { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(15,23,42,.1); }
+
+  select.issue-select {
+    padding: 5.5px 12px; border-radius: 8px; border: 1px solid var(--border-strong);
+    background: #fff; color: var(--ink); font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+
+  /* ----- 方案 A：极简高端仪表盘风（2×2 大入口卡片） ----- */
+  .cover-a-head { margin-bottom: 34px; }
+  .cover-a-title { font-size: 38px; font-weight: 800; letter-spacing: -1px; color: var(--ink); line-height: 1.2; }
+  .cover-a-sub { font-size: 15px; color: var(--muted); margin-top: 8px; font-weight: 500; }
+  .cover-a-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px;
+  }
+  @media (max-width: 780px) { .cover-a-grid { grid-template-columns: 1fr; } }
+  .ca-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-top: 3.5px solid var(--c-bar, #1e3a8a);
+    border-radius: 16px; padding: 30px 30px 26px;
+    box-shadow: var(--shadow); cursor: pointer;
+    display: flex; flex-direction: column; justify-content: space-between; min-height: 215px;
+    transition: all .18s ease;
+  }
+  .ca-card:hover {
+    border-color: #bfdbfe; border-top-color: var(--c-bar, #1e3a8a);
+    box-shadow: 0 16px 36px rgba(15,23,42,.09); transform: translateY(-3px);
+  }
+  .ca-no { font-size: 12px; font-weight: 800; letter-spacing: 1.2px; color: var(--c-bar, #1e3a8a); margin-bottom: 12px; }
+  .ca-title { font-size: 24px; font-weight: 800; color: var(--ink); letter-spacing: -.4px; }
+  .ca-desc { font-size: 14px; color: var(--muted); margin-top: 8px; }
+  .ca-foot {
+    margin-top: 26px; padding-top: 15px; border-top: 1px solid #f1f5f9;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .ca-metrics { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; font-weight: 700; color: var(--ink-2); }
+  .ca-arrow {
+    font-size: 18px; color: var(--muted); font-weight: 700; transition: transform .16s, color .16s;
+  }
+  .ca-card:hover .ca-arrow { transform: translateX(5px); color: var(--accent); }
+
+  /* ----- 方案 B：机构研报 / 杂志目录风（01-04 宽幅横向排布） ----- */
+  .cover-b-box {
+    background: #ffffff; border: 1px solid var(--border); border-radius: 14px;
+    padding: 44px 52px 48px; box-shadow: var(--shadow);
+  }
+  @media (max-width: 720px) { .cover-b-box { padding: 28px 22px; } }
+  .cb-header {
+    border-bottom: 2px solid var(--ink); padding-bottom: 22px; margin-bottom: 8px;
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap;
+  }
+  .cb-title {
+    font-size: 40px; font-weight: 800; letter-spacing: -1px; color: var(--ink); line-height: 1.15;
+  }
+  .cb-meta {
+    text-align: right; font-size: 13px; color: var(--muted); font-weight: 600;
+  }
+  .cb-row {
+    display: grid; grid-template-columns: 78px minmax(0, 1fr) auto 34px; align-items: center; gap: 22px;
+    padding: 26px 14px; border-bottom: 1px solid var(--border);
+    cursor: pointer; transition: all .15s;
+  }
+  @media (max-width: 720px) {
+    .cb-row { grid-template-columns: 46px minmax(0, 1fr) 24px; gap: 12px; }
+    .cb-stat { display: none; }
+  }
+  .cb-row:last-child { border-bottom: none; }
+  .cb-row:hover { background: #f8faff; padding-left: 20px; }
+  .cb-num {
+    font-size: 32px; font-weight: 800; color: #cbd5e1; letter-spacing: -1px; line-height: 1;
+    transition: color .15s;
+  }
+  .cb-row:hover .cb-num { color: var(--accent); }
+  .cb-name { font-size: 22px; font-weight: 800; color: var(--ink); letter-spacing: -.3px; }
+  .cb-sub { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+  .cb-stat {
+    text-align: right; font-size: 13px; font-weight: 700; color: var(--ink-2); white-space: nowrap;
+  }
+  .cb-stat span { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+  .cb-arr { font-size: 20px; color: #94a3b8; text-align: right; transition: transform .15s, color .15s; }
+  .cb-row:hover .cb-arr { transform: translateX(5px); color: var(--accent); }
+
+  /* ===== 板块内页顶栏（52px 极简白底：← 目录 + 单行4板块直切 + 右侧历史周次） ===== */
+  .inner-header {
+    position: sticky; top: 0; z-index: 50;
+    height: 54px; background: rgba(255,255,255,.96); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 26px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .ih-left { display: flex; align-items: center; gap: 18px; min-width: 0; }
+  .home-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 12px; border-radius: 8px; border: 1px solid var(--border-strong);
+    background: var(--bg); color: var(--ink); font-size: 13px; font-weight: 700;
+    cursor: pointer; white-space: nowrap; transition: all .14s;
+  }
+  .home-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-bg); }
+  .top-tabs {
+    display: flex; align-items: center; gap: 4px; overflow-x: auto;
+  }
+  .top-tab {
+    border: none; background: transparent; padding: 7px 14px; border-radius: 8px;
+    font-size: 14px; font-weight: 700; color: var(--muted); cursor: pointer; white-space: nowrap;
     transition: all .14s;
   }
-  .rail-nav-btn:hover { background: var(--subtle); color: var(--ink); }
-  .rail-nav-btn.active { background: #0f172a; color: #fff; }
-  .rail-nav-btn.active .cnt { background: rgba(255,255,255,.2); color: #fff; }
+  .top-tab:hover { color: var(--ink); background: var(--subtle); }
+  .top-tab.active { color: var(--accent); background: var(--accent-bg); }
 
-  .sub-tree-wrap {
-    margin: 4px 0 10px 6px; padding-left: 8px; border-left: 1.5px solid #e5e9f0;
+  /* ===== 内页内容容器 ===== */
+  .page-wrap { max-width: 1380px; width: 100%; margin: 0 auto; padding: 22px 26px 72px; }
+
+  /* 选股工作台专属：左侧纯粹选股筛选栏 + 右侧主内容 */
+  .work-layout {
+    display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 22px; align-items: start;
+  }
+  @media (max-width: 980px) {
+    .work-layout { grid-template-columns: 1fr; }
+    .work-side { position: static !important; max-height: none !important; }
+  }
+  .work-side {
+    position: sticky; top: 72px; max-height: calc(100vh - 92px); overflow-y: auto;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 14px 10px 18px; box-shadow: var(--shadow);
+  }
+  .side-cap {
+    font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: .5px;
+    padding: 8px 10px 5px; display: flex; justify-content: space-between; align-items: center;
   }
   .side-item {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 6.5px 9px; border-radius: 7px; cursor: pointer;
-    font-size: 13px; font-weight: 600; color: var(--ink-2); margin-bottom: 2px;
+    padding: 7px 10px; border-radius: 8px; cursor: pointer;
+    font-size: 13.5px; font-weight: 600; color: var(--ink-2); margin-bottom: 2px;
   }
   .side-item:hover { background: var(--subtle); color: var(--ink); }
   .side-item.active { background: var(--accent-bg); color: var(--accent); font-weight: 800; }
@@ -95,8 +213,8 @@
 
   .tree-head {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 6.5px 9px; border-radius: 7px; cursor: pointer;
-    font-size: 13px; font-weight: 800; color: var(--ink); margin-top: 4px;
+    padding: 7px 9px; border-radius: 8px; cursor: pointer;
+    font-size: 13px; font-weight: 800; color: var(--ink); margin-top: 5px;
   }
   .tree-head:hover { background: var(--subtle); }
   .tree-head.active { background: var(--accent-bg); color: var(--accent); }
@@ -111,52 +229,31 @@
   .tree-sub.active { background: var(--accent); color: #fff; font-weight: 700; }
   .tree-sub.active .cnt { background: rgba(255,255,255,.22); color: #fff; }
 
-  /* 右侧主区：48px 极简薄顶栏 + 无断层内容流 */
-  .main-stage { display: flex; flex-direction: column; min-width: 0; }
-  .thin-top {
-    position: sticky; top: 0; z-index: 40;
-    height: 48px; background: rgba(255,255,255,.94); backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border); padding: 0 28px;
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  }
-  .crumb { font-size: 13px; color: var(--muted); font-weight: 600; display: flex; align-items: center; gap: 6px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-  .crumb strong { color: var(--ink); }
-  select.issue-select {
-    padding: 5px 11px; border-radius: 7px; border: 1px solid var(--border-strong);
-    background: var(--bg); color: var(--ink); font-size: 12.5px; font-weight: 700; cursor: pointer;
-  }
-
-  .stage-body { padding: 22px 32px 72px; max-width: 1280px; width: 100%; }
-  .view { display: none; }
-  .view.active { display: block; }
-
   /* ===== 按钮与通用控件 ===== */
   .btn {
-    padding: 6px 13px; border-radius: 8px; border: 1px solid var(--border-strong);
-    background: #fff; color: var(--ink-2); font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    padding: 5.5px 12px; border-radius: 8px; border: 1px solid var(--border-strong);
+    background: #fff; color: var(--ink-2); font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
   }
   .btn:hover { border-color: var(--accent-2); color: var(--accent-2); background: var(--accent-bg); }
   .btn-ink { background: #0f172a; border-color: #0f172a; color: #fff; }
   .btn-ink:hover { background: #1e3a8a; border-color: #1e3a8a; color: #fff; }
   .btn-back {
     padding: 5px 12px; border-radius: 7px; border: 1px solid #dbeafe;
-    background: var(--accent-bg); color: var(--accent); font-size: 13px; font-weight: 700; cursor: pointer;
+    background: var(--accent-bg); color: var(--accent); font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
   }
   .btn-back:hover { background: var(--accent); color: #fff; }
 
-  /* ===== 板块 1：2027 年美股精选标的 ===== */
+  /* ===== 选股标题卡（右侧内嵌纵向 S/A/B 框） ===== */
   .hero-header {
     background: linear-gradient(120deg, #ffffff 0%, #f8faff 100%);
-    border: 1px solid var(--border); border-radius: 15px;
-    padding: 18px 24px; margin-bottom: 15px; box-shadow: var(--shadow);
-    display: flex; justify-content: space-between; align-items: center; gap: 22px; flex-wrap: wrap;
+    border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px 24px; margin-bottom: 14px; box-shadow: var(--shadow);
+    display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
   }
   .hero-title { font-size: 25px; font-weight: 800; color: var(--ink); letter-spacing: -.4px; }
-  .hero-kicker { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
-
   .sab-box {
     background: #fff; border: 1px solid var(--border); border-radius: 11px;
-    padding: 9px 15px; display: flex; flex-direction: column; gap: 5px; min-width: 300px;
+    padding: 9px 15px; display: flex; flex-direction: column; gap: 5px; min-width: 295px;
   }
   .sab-row { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink-2); }
   .sab-ic {
@@ -164,46 +261,55 @@
     display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
   }
 
-  /* 筛选区 */
+  /* ===== 选股工具栏（严格单行规整！绝不把卡片/表格/导出CSV挤到第二行） ===== */
   .filter-shell {
     background: var(--surface); border: 1px solid var(--border); border-radius: 13px;
-    padding: 12px 16px; margin-bottom: 16px; box-shadow: var(--shadow);
-    display: flex; flex-direction: column; gap: 10px;
+    padding: 11px 15px; margin-bottom: 16px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: 9px;
   }
-  .f-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-  .tool-grp { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .f-row-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    flex-wrap: nowrap;
+  }
+  @media (max-width: 1120px) { .f-row-top { flex-wrap: wrap; } }
+  .f-row-sub {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    padding-top: 8px; border-top: 1px solid #f1f5f9;
+  }
+  .tool-grp { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+  .tool-grp-wrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .tog {
-    padding: 5px 11px; border-radius: 99px; border: 1px solid var(--border-strong);
-    background: var(--bg); color: var(--ink-2); font-size: 12.5px; font-weight: 600; cursor: pointer;
+    padding: 4.5px 10px; border-radius: 99px; border: 1px solid var(--border-strong);
+    background: var(--bg); color: var(--ink-2); font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
   }
   .tog:hover { border-color: var(--accent-2); color: var(--accent-2); }
   .tog.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
   select.f-sel {
-    padding: 5.5px 10px; border-radius: 8px; border: 1px solid var(--border-strong);
+    padding: 5px 9px; border-radius: 8px; border: 1px solid var(--border-strong);
     background: var(--bg); color: var(--ink); font-size: 12.5px; font-weight: 600; cursor: pointer;
   }
   select.f-sel.active-sel { border-color: var(--accent-2); background: var(--accent-bg); color: var(--accent); font-weight: 700; }
 
-  .search-box { display: inline-flex; align-items: center; gap: 6px; }
+  .search-box { display: inline-flex; align-items: center; gap: 5px; }
   .icon-btn {
-    width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border-strong);
-    background: var(--bg); cursor: pointer; font-size: 13.5px; display: inline-flex; align-items: center; justify-content: center;
+    width: 31px; height: 31px; border-radius: 8px; border: 1px solid var(--border-strong);
+    background: var(--bg); cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
   }
   .icon-btn.on { border-color: var(--accent-2); background: var(--accent-bg); }
-  .mini-search { width: 0; opacity: 0; padding: 0; border: none; pointer-events: none; transition: all .2s; font-size: 13px; border-radius: 8px; outline: none; }
-  .mini-search.open { width: 175px; opacity: 1; padding: 5.5px 10px; pointer-events: auto; border: 1px solid var(--accent-2); background: #fff; }
-  .seg { display: inline-flex; background: var(--subtle); border-radius: 8px; padding: 2.5px; }
-  .seg button { border: none; background: transparent; padding: 4px 10px; border-radius: 6px; font-size: 12.5px; font-weight: 700; color: var(--muted); cursor: pointer; }
+  .mini-search { width: 0; opacity: 0; padding: 0; border: none; pointer-events: none; transition: all .18s; font-size: 12.5px; border-radius: 8px; outline: none; }
+  .mini-search.open { width: 150px; opacity: 1; padding: 5px 9px; pointer-events: auto; border: 1px solid var(--accent-2); background: #fff; }
+  .seg { display: inline-flex; background: var(--subtle); border-radius: 8px; padding: 2.5px; flex-shrink: 0; }
+  .seg button { border: none; background: transparent; padding: 4px 10px; border-radius: 6px; font-size: 12.5px; font-weight: 700; color: var(--muted); cursor: pointer; white-space: nowrap; }
   .seg button.active { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.07); }
 
-  .hit-badge { font-size: 12.5px; font-weight: 800; color: var(--accent); background: var(--accent-bg); padding: 3px 10px; border-radius: 99px; }
+  .hit-badge { font-size: 12.5px; font-weight: 800; color: var(--accent); background: var(--accent-bg); padding: 3px 10px; border-radius: 99px; white-space: nowrap; }
   @keyframes pulseHit { 0% { transform: scale(1); } 45% { transform: scale(1.12); background: #dbeafe; } 100% { transform: scale(1); } }
   .hit-pop { animation: pulseHit .28s ease; }
   .cond-pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 99px; background: #eff6ff; border: 1px solid #bfdbfe; color: var(--accent); font-size: 12px; font-weight: 700; cursor: pointer; }
   @keyframes listRefresh { from { opacity: 0.35; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
   .list-anim { animation: listRefresh .18s ease-out; }
 
-  /* 个股卡片（短/中/长持仓周期 + 周/月/3月涨跌幅！） */
+  /* ===== 个股卡片 ===== */
   .card-list { display: flex; flex-direction: column; gap: 14px; }
   .s-card {
     background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--t-col, #1e3a8a);
@@ -234,7 +340,6 @@
   .p-muted { background: var(--subtle); color: var(--ink-2); }
   .p-bio { background: #fdf2f8; color: #9d174d; border: 1px solid #fbcfe8; }
 
-  /* 价格与真实涨跌幅块 */
   .px-wrap { display: flex; align-items: center; gap: 14px; }
   .px-col { text-align: right; min-width: 225px; }
   .px-big { font-size: 23px; font-weight: 800; color: var(--ink); }
@@ -286,18 +391,22 @@
   @media (max-width: 880px) { .thesis-grid { grid-template-columns: 1fr; } }
   .t-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 22px; box-shadow: var(--shadow); }
   .t-panel h3 { font-size: 15px; font-weight: 800; color: var(--accent); margin-bottom: 9px; }
-  textarea.note { width: 100%; min-height: 100px; padding: 11px 13px; border-radius: 9px; border: 1px solid var(--border-strong); font-family: inherit; font-size: 14px; background: var(--bg); }
+  textarea.note { width: 100%; min-height: 96px; padding: 11px 13px; border-radius: 9px; border: 1px solid var(--border-strong); font-family: inherit; font-size: 14px; background: var(--bg); }
 
-  /* ===== 板块 2：指数与赛道 ETF（去重 + 池外潜力公司 + 盲区雷达） ===== */
-  .macro-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 22px; margin-bottom: 22px; box-shadow: var(--shadow); }
-  .macro-summary { font-size: 15.5px; font-weight: 700; color: var(--ink); margin-bottom: 13px; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px; }
+  /* ===== 板块 2：指数与赛道 ETF（干净无括号废话） ===== */
+  .macro-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 22px; margin-bottom: 24px; box-shadow: var(--shadow); }
+  .macro-summary { font-size: 15.5px; font-weight: 700; color: var(--ink); margin-bottom: 13px; }
   .macro-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
   @media (max-width: 800px) { .macro-4 { grid-template-columns: repeat(2, 1fr); } }
   .m-tile { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px 15px; }
   .m-tile .mk { font-size: 12px; font-weight: 700; color: var(--muted); }
   .m-tile .mv { font-size: 21px; font-weight: 800; margin-top: 2px; }
 
-  .sec-cap { font-size: 18px; font-weight: 800; color: var(--ink); margin: 24px 0 13px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  .sec-cap {
+    font-size: 18.5px; font-weight: 800; color: var(--ink); margin: 26px 0 14px;
+    padding-bottom: 9px; border-bottom: 1.5px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
   .idx-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
   @media (max-width: 960px) { .idx-grid { grid-template-columns: repeat(2, 1fr); } }
   .theme-etf-block { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin-bottom: 16px; box-shadow: var(--shadow); }
@@ -307,13 +416,19 @@
   .etf-card.white { background: var(--surface); box-shadow: var(--shadow); }
   .etf-card.clickable { cursor: pointer; }
   .etf-card.clickable:hover { border-color: var(--accent-2); background: #fff; box-shadow: var(--shadow-lg); transform: translateY(-1px); }
+  .etf-card-foot {
+    margin-top: 10px; padding-top: 8px; border-top: 1px solid #e7edf5;
+    display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); font-weight: 700;
+  }
+  .etf-card.clickable:hover .etf-card-foot { color: var(--accent); }
   .pot-wrap { margin-top: 11px; padding-top: 9px; border-top: 1px dashed var(--border-strong); }
   .pot-cap { font-size: 11.5px; font-weight: 800; color: var(--muted); margin-bottom: 5px; }
   .pot-item { font-size: 12.5px; color: var(--ink-2); margin-bottom: 3px; }
 
   /* 板块 3 & 4 */
   .ipo-strip { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
-  .ipo-pill { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 9px 14px; box-shadow: var(--shadow); cursor: pointer; }
+  .ipo-pill { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 9px 14px; box-shadow: var(--shadow); cursor: pointer; transition: all .14s; }
+  .ipo-pill:hover { border-color: var(--accent-2); }
   .ipo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(520px, 1fr)); gap: 15px; }
   @media (max-width: 680px) { .ipo-grid { grid-template-columns: 1fr; } }
   .ipo-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 19px 22px; box-shadow: var(--shadow); cursor: pointer; transition: all .15s; }
@@ -346,168 +461,212 @@
 </head>
 <body>
 
-<div class="app-shell">
-  <!-- ===== 全站常驻统一左侧总目录 ===== -->
-  <aside class="left-rail" id="leftRail"></aside>
+<!-- ==================== 首屏：整页目录封面（A / B 双方案） ==================== -->
+<div id="screen-cover" class="screen active">
+  <div class="cover-wrap">
+    <div class="cover-inner">
+      <div class="cover-top">
+        <div class="brand-row">
+          <span class="brand-mark">ALPHA 27</span>
+          <span class="num" style="font-size:13.5px;font-weight:700;color:var(--muted);" id="coverIssueTxt"></span>
+        </div>
+        <div class="cover-top-right">
+          <div class="style-sw" id="coverStyleSwitch" style="display:none;">
+            <button id="sw-A" class="active" onclick="setCoverStyle('A')">方案 A · 2×2 卡片</button>
+            <button id="sw-B" onclick="setCoverStyle('B')">方案 B · 研报目录</button>
+          </div>
+          <select id="issueSelectCover" class="issue-select num" onchange="switchIssue(this.value)"></select>
+        </div>
+      </div>
 
-  <!-- ===== 右侧主舞台（48px 极简薄顶栏 + 无断层内容） ===== -->
-  <div class="main-stage">
-    <header class="thin-top">
-      <div class="crumb" id="breadcrumb"><strong>2027 年美股精选标的</strong></div>
-      <select id="issueSelect" class="issue-select num" onchange="switchIssue(this.value)" title="切换历史各周完整快照"></select>
-    </header>
+      <!-- 方案 A：极简高端仪表盘风 -->
+      <div id="cover-A">
+        <div class="cover-a-head">
+          <h1 class="cover-a-title">2027 美股 Alpha 展望</h1>
+          <div class="cover-a-sub" id="coverASub"></div>
+        </div>
+        <div class="cover-a-grid" id="coverAGrid"></div>
+      </div>
 
-    <div class="stage-body">
-      <!-- VIEW 1: 2027 年美股精选标的 -->
-      <section id="view-work" class="view active">
-        <div class="hero-header">
-          <div>
-            <div class="hero-kicker">美股万亿市值以下 · 持仓周期 × 股价涨跌幅 × 2027 预期推演</div>
+      <!-- 方案 B：机构研报 / 杂志目录风 -->
+      <div id="cover-B" style="display:none;">
+        <div class="cover-b-box">
+          <div class="cb-header">
+            <div>
+              <div class="num" style="font-size:12px;font-weight:800;letter-spacing:1.4px;color:var(--accent);margin-bottom:8px;">US EQUITY OUTLOOK · 2027</div>
+              <h1 class="cb-title">2027 美股 Alpha 展望</h1>
+            </div>
+            <div class="cb-meta" id="coverBMeta"></div>
+          </div>
+          <div id="coverBList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 内页工作区（无左侧全站总目录） ==================== -->
+<div id="screen-app" class="screen">
+  <header class="inner-header">
+    <div class="ih-left">
+      <button class="home-btn" onclick="openCover()">← 目录</button>
+      <nav class="top-tabs">
+        <button class="top-tab" id="tab-work" onclick="openSection('work', true)">2027 精选标的</button>
+        <button class="top-tab" id="tab-etf" onclick="openSection('etf')">指数与赛道 ETF</button>
+        <button class="top-tab" id="tab-ipo" onclick="openSection('ipo')">2027 IPO 穿透</button>
+        <button class="top-tab" id="tab-social" onclick="openSection('social')">KOL 与社交雷达</button>
+      </nav>
+    </div>
+    <select id="issueSelectApp" class="issue-select num" onchange="switchIssue(this.value)"></select>
+  </header>
+
+  <div class="page-wrap">
+    <!-- VIEW 1: 2027 年美股精选标的 -->
+    <section id="view-work" class="subview" style="display:none;">
+      <div class="work-layout">
+        <aside class="work-side" id="workSide"></aside>
+
+        <main style="min-width:0;">
+          <div class="hero-header">
             <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
               <h1 class="hero-title" id="wsTitle">2027 年美股精选标的</h1>
               <button class="btn-back" id="btnBackAll" style="display:none;" onclick="goHomeAll()">← 返回全部</button>
             </div>
-          </div>
-          <div class="sab-box">
-            <div class="sab-row"><span class="sab-ic g-S">S</span><span><strong>核心首选：</strong>背离最显著 + 2027 硬催化与现金双达标</span></div>
-            <div class="sab-row"><span class="sab-ic g-A">A</span><span><strong>重点跟踪：</strong>赛道逻辑硬核 + 催化或修复路径清晰</span></div>
-            <div class="sab-row"><span class="sab-ic g-B">B</span><span><strong>前沿观察：</strong>早期技术期权 / 高波小盘 / 待数据验证</span></div>
-          </div>
-        </div>
-
-        <div class="filter-shell">
-          <div class="f-row">
-            <div class="tool-grp">
-              <button class="tog" id="tog-h-short" onclick="toggleHorizon('short')">⚡ 短期事件(1-3月)</button>
-              <button class="tog" id="tog-h-mid" onclick="toggleHorizon('mid')">🌊 中期波段(3-9月)</button>
-              <button class="tog" id="tog-h-long" onclick="toggleHorizon('long')">🏔️ 长期趋势(1年+)</button>
-              <span style="color:var(--border-strong);">|</span>
-              <button class="tog" id="tog-star" onclick="toggleChip('star')">⭐ 已星标 (<span id="starNum" class="num">0</span>)</button>
-              <button class="tog" id="tog-deep" onclick="toggleChip('deep')">📉 深跌&gt;40%</button>
-              <button class="tog" id="tog-fin" onclick="toggleChip('fin')">💰 财务强底牌</button>
-              <button class="tog" id="tog-cold" onclick="toggleChip('cold')">❄️ 冰点低拥挤</button>
-              <button class="tog" id="tog-bio" onclick="toggleChip('bio')">🧬 早期Biotech</button>
-              <button class="tog" id="tog-kol" onclick="toggleChip('kol')">🐦 KOL印证</button>
+            <div class="sab-box">
+              <div class="sab-row"><span class="sab-ic g-S">S</span><span><strong>核心首选：</strong>背离显著 + 2027 硬催化与现金双达标</span></div>
+              <div class="sab-row"><span class="sab-ic g-A">A</span><span><strong>重点跟踪：</strong>赛道逻辑硬核 + 催化或修复路径清晰</span></div>
+              <div class="sab-row"><span class="sab-ic g-B">B</span><span><strong>前沿观察：</strong>早期技术期权 / 高波小盘 / 待数据验证</span></div>
             </div>
-            <div class="tool-grp">
-              <div class="search-box">
-                <button class="icon-btn" id="searchIconBtn" title="搜索代码或关键词" onclick="toggleSearchBox()">🔍</button>
-                <input id="globalSearch" class="mini-search" placeholder="代码 / 公司 / 催化..." oninput="renderWorkspace(true)" />
+          </div>
+
+          <div class="filter-shell">
+            <!-- 严格单行：左侧精筛芯片，右侧 搜索 + 卡片/表格 + 导出CSV 绝不掉行 -->
+            <div class="f-row-top">
+              <div class="tool-grp-wrap">
+                <button class="tog" id="tog-star" onclick="toggleChip('star')">⭐ 星标 (<span id="starNum" class="num">0</span>)</button>
+                <button class="tog" id="tog-deep" onclick="toggleChip('deep')">📉 深跌&gt;40%</button>
+                <button class="tog" id="tog-fin" onclick="toggleChip('fin')">💰 财务强底牌</button>
+                <button class="tog" id="tog-cold" onclick="toggleChip('cold')">❄️ 冰点</button>
+                <button class="tog" id="tog-bio" onclick="toggleChip('bio')">🧬 Biotech</button>
+                <button class="tog" id="tog-kol" onclick="toggleChip('kol')">🐦 KOL印证</button>
               </div>
-              <div class="seg">
-                <button id="btn-card" class="active" onclick="setMode('card')">卡片</button>
-                <button id="btn-table" onclick="setMode('table')">表格</button>
+              <div class="tool-grp">
+                <div class="search-box">
+                  <button class="icon-btn" id="searchIconBtn" title="搜索" onclick="toggleSearchBox()">🔍</button>
+                  <input id="globalSearch" class="mini-search" placeholder="代码 / 公司..." oninput="renderWorkspace(true)" />
+                </div>
+                <div class="seg">
+                  <button id="btn-card" class="active" onclick="setMode('card')">卡片</button>
+                  <button id="btn-table" onclick="setMode('table')">表格</button>
+                </div>
+                <button class="btn btn-ink" onclick="exportCSV()">导出 CSV</button>
               </div>
-              <button class="btn btn-ink" onclick="exportCSV()">导出 CSV</button>
+            </div>
+
+            <div class="f-row-sub">
+              <div class="tool-grp-wrap">
+                <select id="sel-driver" class="f-sel" onchange="applySelects()">
+                  <option value="ALL">2027 驱动逻辑</option>
+                  <option value="业绩/涨价爆发">业绩/涨价爆发</option>
+                  <option value="临床/认证硬节点">临床/认证硬节点</option>
+                  <option value="一级IPO估值重锚">一级IPO估值重锚</option>
+                  <option value="极端错杀修复">极端错杀修复</option>
+                </select>
+                <select id="sel-div" class="f-sel" onchange="applySelects()">
+                  <option value="ALL">左/右侧全看</option>
+                  <option value="左侧">左侧·低估错杀</option>
+                  <option value="右侧">右侧·高估加速</option>
+                </select>
+                <select id="sel-cap" class="f-sel" onchange="applySelects()">
+                  <option value="ALL">全部市值</option>
+                  <option value="微型">微型 (&lt;$20亿)</option>
+                  <option value="小盘">小盘 ($20-100亿)</option>
+                  <option value="中盘">中盘 ($100-500亿)</option>
+                  <option value="中大盘">中大盘 ($500亿-1万亿)</option>
+                </select>
+                <button class="btn" onclick="goHomeAll()">重置</button>
+                <span id="activePills" class="tool-grp-wrap"></span>
+              </div>
+              <span class="hit-badge num" id="hitBadge">命中 71 / 71 只</span>
             </div>
           </div>
 
-          <div class="f-row">
-            <div class="tool-grp">
-              <select id="sel-driver" class="f-sel" onchange="applySelects()">
-                <option value="ALL">2027 驱动逻辑</option>
-                <option value="业绩/涨价爆发">业绩/涨价爆发</option>
-                <option value="临床/认证硬节点">临床/认证硬节点</option>
-                <option value="一级IPO估值重锚">一级IPO估值重锚</option>
-                <option value="极端错杀修复">极端错杀修复</option>
-              </select>
-              <select id="sel-div" class="f-sel" onchange="applySelects()">
-                <option value="ALL">左/右侧全看</option>
-                <option value="左侧">左侧·低估错杀</option>
-                <option value="右侧">右侧·高估加速</option>
-              </select>
-              <select id="sel-cap" class="f-sel" onchange="applySelects()">
-                <option value="ALL">全部市值</option>
-                <option value="微型">微型 (&lt;$20亿)</option>
-                <option value="小盘">小盘 ($20-100亿)</option>
-                <option value="中盘">中盘 ($100-500亿)</option>
-                <option value="中大盘">中大盘 ($500亿-1万亿)</option>
-              </select>
-              <button class="btn" onclick="goHomeAll()">重置</button>
-            </div>
-            <div class="tool-grp" id="activePills"></div>
-            <span class="hit-badge num" id="hitBadge">命中 71 / 71 只</span>
+          <div id="cardsOut" class="card-list"></div>
+          <div id="tableOut" class="tbl-wrap" style="display:none;">
+            <table>
+              <thead>
+                <tr>
+                  <th>评级</th>
+                  <th>代码 / 公司</th>
+                  <th>持仓周期</th>
+                  <th>纯正子赛道</th>
+                  <th>现价 / 回撤</th>
+                  <th>近1周 / 1月 / 3月</th>
+                  <th>2027 上行剧本</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
           </div>
-        </div>
+        </main>
+      </div>
+    </section>
 
-        <div id="cardsOut" class="card-list"></div>
-        <div id="tableOut" class="tbl-wrap" style="display:none;">
-          <table>
-            <thead>
-              <tr>
-                <th>评级</th>
-                <th>代码 / 公司</th>
-                <th>持仓周期</th>
-                <th>纯正子赛道</th>
-                <th>现价 / 回撤</th>
-                <th>近1周 / 1月 / 3月</th>
-                <th>2027 上行剧本</th>
-              </tr>
-            </thead>
-            <tbody id="tableBody"></tbody>
-          </table>
-        </div>
-      </section>
+    <!-- 全屏单票深度研判页 -->
+    <section id="view-detail" class="subview" style="display:none;"><div id="detailContainer"></div></section>
 
-      <!-- 全屏单票深度研判页 -->
-      <section id="view-detail" class="view"><div id="detailContainer"></div></section>
+    <!-- VIEW 2: 指数与赛道 ETF -->
+    <section id="view-etf" class="subview" style="display:none;">
+      <div class="macro-card">
+        <div class="macro-summary" id="macroSummaryTxt"></div>
+        <div class="macro-4" id="macroBar"></div>
+      </div>
 
-      <!-- VIEW 2: 指数与赛道 ETF（去重 + 池外潜力公司 + 6只池外盲区雷达） -->
-      <section id="view-etf" class="view">
-        <div class="macro-card">
-          <div class="macro-summary">
-            <span id="macroSummaryTxt"></span>
-            <span style="font-size:12px;color:var(--muted);font-weight:600;" id="macroFreshTxt"></span>
-          </div>
-          <div class="macro-4" id="macroBar"></div>
-        </div>
+      <div class="sec-cap">美股四大核心基准指数</div>
+      <div class="idx-grid" id="macroIndexGrid"></div>
 
-        <div class="sec-cap">美股四大核心基准指数</div>
-        <div class="idx-grid" id="macroIndexGrid"></div>
+      <div class="sec-cap">14 只核心主题 ETF</div>
+      <div id="groupedSectorEtfs"></div>
 
-        <div class="sec-cap" style="margin-top:30px;">14 只去重核心主题 ETF（点击卡片留在当前板块查看赛道走势与池外潜力公司）</div>
-        <div id="groupedSectorEtfs"></div>
+      <div class="sec-cap">池外盲区雷达 ETF</div>
+      <div class="sector-grid" id="blindspotGrid"></div>
+    </section>
 
-        <div class="sec-cap" style="margin-top:32px;">🧭 池外盲区雷达 ETF（当前 71 票池尚未覆盖的新细分轮动机会 · 点击看走势与潜力股）</div>
-        <div class="sector-grid" id="blindspotGrid"></div>
-      </section>
+    <!-- 全屏赛道 ETF 独立洞察页 -->
+    <section id="view-etf-detail" class="subview" style="display:none;"><div id="etfDetailContainer"></div></section>
 
-      <!-- 全屏 ETF 独立赛道洞察页（彻底不跳回选股工作台！） -->
-      <section id="view-etf-detail" class="view"><div id="etfDetailContainer"></div></section>
+    <!-- VIEW 3: 2027 重磅 IPO 穿透 -->
+    <section id="view-ipo" class="subview" style="display:none;">
+      <div class="sec-cap" style="margin-top:0;">2027 重磅 IPO 穿透</div>
+      <div class="ipo-strip" id="ipoStrip"></div>
+      <div class="ipo-grid" id="ipoList"></div>
+    </section>
 
-      <!-- VIEW 3: 2027 重磅 IPO 穿透 -->
-      <section id="view-ipo" class="view">
-        <div class="sec-cap" style="margin-top:0;">2027 潜在重磅 IPO 估值锚速览（点击独角兽看全链条拆解）</div>
-        <div class="ipo-strip" id="ipoStrip"></div>
-        <div class="ipo-grid" id="ipoList"></div>
-      </section>
-
-      <!-- VIEW 4: KOL 与社交雷达 -->
-      <section id="view-social" class="view">
-        <div class="sec-cap" style="margin-top:0;">社交拥挤度三栏分桶（按回撤深度排序）</div>
-        <div class="kanban-3" id="crowdKanban"></div>
-        <div class="sec-cap">精选美股深研 KOL 追踪</div>
-        <div class="kol-grid" id="kolGrid"></div>
-        <div class="sec-cap">KOL 与社区热议线索 · 定量去伪存真核验</div>
-        <div class="tbl-wrap">
-          <table>
-            <thead>
-              <tr><th>线索来源</th><th>提及标的</th><th>社区/KOL 核心逻辑</th><th>财务与回撤实况</th><th>核验处置结论</th></tr>
-            </thead>
-            <tbody id="leadsBody"></tbody>
-          </table>
-        </div>
-      </section>
-    </div>
-
-    <footer>
-      <span id="footLeft"></span>
-      <span>免责声明：纯静态个人投研记录，不构成任何证券买卖建议；投资有风险，请独立审慎决策。</span>
-    </footer>
+    <!-- VIEW 4: KOL 与社交雷达 -->
+    <section id="view-social" class="subview" style="display:none;">
+      <div class="sec-cap" style="margin-top:0;">社交拥挤度分桶</div>
+      <div class="kanban-3" id="crowdKanban"></div>
+      <div class="sec-cap">精选美股深研 KOL</div>
+      <div class="kol-grid" id="kolGrid"></div>
+      <div class="sec-cap">KOL 与社区热议核验</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>线索来源</th><th>提及标的</th><th>核心逻辑</th><th>财务与回撤实况</th><th>核验结论</th></tr>
+          </thead>
+          <tbody id="leadsBody"></tbody>
+        </table>
+      </div>
+    </section>
   </div>
 </div>
 
-<!-- IPO 6层全链条抽屉 -->
+<footer>
+  <span id="footLeft"></span>
+  <span>免责声明：个人投研记录，不构成任何证券买卖建议；投资有风险，请独立审慎决策。</span>
+</footer>
+
+<!-- IPO 全链条抽屉 -->
 <div class="mask" id="ipoDrawerMask" onclick="if(event.target===this) closeIpoDrawer()">
   <div class="drawer" id="ipoDrawerBody"></div>
 </div>
@@ -521,25 +680,30 @@ const EMAP = Object.fromEntries(ALL_ETFS.map(e => [e.symbol, e]));
 const THEME_COL = Object.fromEntries(APP.themes.map(t => [t.id, t.color]));
 let STARS = new Set(JSON.parse(localStorage.getItem("alpha2027_stars") || "[]"));
 
-let activeSection = "work"; // work | etf | ipo | social
+let activeSection = "work";
 let viewMode = "card";
 let lastScrollY = 0;
 let lastViewBeforeDetail = "work";
 
 const DEFAULT_NAV = { kind: "ALL", value: "ALL", label: "2027 年美股精选标的" };
 let nav = { ...DEFAULT_NAV };
-let flt = { horizon: "ALL", star: false, deep: false, fin: false, cold: false, bio: false, kol: false, driver: "ALL", div: "ALL", cap: "ALL" };
+let flt = { star: false, deep: false, fin: false, cold: false, bio: false, kol: false, driver: "ALL", div: "ALL", cap: "ALL" };
 
 function init() {
-  document.getElementById("footLeft").textContent = `ALPHA 27 · 2027 年美股精选标的 · ${APP.meta.issueLabel} · ${APP.meta.nextAutoUpdate}`;
+  document.getElementById("coverIssueTxt").textContent = APP.meta.issueLabel;
+  document.getElementById("footLeft").textContent = `ALPHA 27 · ${APP.meta.issueLabel}`;
   document.getElementById("starNum").textContent = STARS.size;
-  renderIssueSelect();
-  renderLeftRail();
+  if (true) {
+    document.getElementById("coverStyleSwitch").style.display = "inline-flex";
+  }
+  renderIssueSelects();
+  renderCover();
+  setCoverStyle("A");
+  renderWorkSide();
   renderWorkspace(false);
   renderETFView();
   renderIPOView();
   renderSocialView();
-  updateBreadcrumb();
 }
 
 function fmtPct(v) {
@@ -555,128 +719,174 @@ function fmtMoneyM(m) {
   return `${sign}$${a.toFixed(0)}M`;
 }
 
-/* ===== 极简单行历史周次下拉 ===== */
-function renderIssueSelect() {
+function renderIssueSelects() {
   const issues = APP.issues || [];
   const inSub = window.location.pathname.includes("/issues/");
   const pfx = inSub ? "../" : "";
-  document.getElementById("issueSelect").innerHTML = issues.map((it, idx) => {
+  const opts = issues.map((it, idx) => {
     const href = idx === 0 ? `${pfx}index.html` : `${pfx}${it.path}`;
     const isCurr = it.id === APP.meta.issueId;
     return `<option value="${href}" ${isCurr?'selected':''}>${it.label}${idx===0?'（最新）':''}</option>`;
   }).join("");
+  document.getElementById("issueSelectCover").innerHTML = opts;
+  document.getElementById("issueSelectApp").innerHTML = opts;
 }
 function switchIssue(href) { if (href) window.location.href = href; }
 
-/* ===== 全站统一左侧总目录 ===== */
-function renderLeftRail() {
-  const sN = STOCKS.filter(s => s.grade === "S").length;
-  const aN = STOCKS.filter(s => s.grade === "A").length;
-  const bN = STOCKS.filter(s => s.grade === "B").length;
-  const isAct = (k, v) => activeSection === "work" && nav.kind === k && nav.value === v;
+/* ===== 总封面目录渲染（A / B） ===== */
+function renderCover() {
+  const sCnt = STOCKS.filter(s => s.grade === "S").length;
+  const secCnt = (APP.sectorEtfs || []).length;
+  const blindCnt = (APP.blindspotEtfs || []).length;
+  const coldCnt = STOCKS.filter(s => s.socialHeat.includes("冰点")).length;
 
-  const workSubTree = activeSection === "work" ? `
-    <div class="sub-tree-wrap">
-      <div class="rail-cap"><span>按优先评级</span><span class="num">${sN + aN + bN}</span></div>
-      <div class="side-item ${isAct('GRADE','S')?'active':''}" onclick="selectNav('GRADE','S','S 级 · 核心首选')">
-        <span><span class="sab-ic g-S" style="margin-right:6px;">S</span>核心首选</span><span class="cnt num">${sN}</span>
-      </div>
-      <div class="side-item ${isAct('GRADE','A')?'active':''}" onclick="selectNav('GRADE','A','A 级 · 重点跟踪')">
-        <span><span class="sab-ic g-A" style="margin-right:6px;">A</span>重点跟踪</span><span class="cnt num">${aN}</span>
-      </div>
-      <div class="side-item ${isAct('GRADE','B')?'active':''}" onclick="selectNav('GRADE','B','B 级 · 前沿观察')">
-        <span><span class="sab-ic g-B" style="margin-right:6px;">B</span>前沿观察</span><span class="cnt num">${bN}</span>
-      </div>
+  const entries = [
+    {
+      id: "work", no: "01", bar: "#1e3a8a",
+      title: "2027 年美股精选标的",
+      desc: "万亿市值以下 · 四大战略主线 × 21 纯正子赛道 · 持仓周期与股价推演",
+      m1: `${STOCKS.length} 只标的`, m2: `S 级核心 ${sCnt} 只`
+    },
+    {
+      id: "etf", no: "02", bar: "#047857",
+      title: "指数与赛道 ETF",
+      desc: "美股四大基准指数 · 主题赛道走势与池外潜力公司 · 盲区轮动雷达",
+      m1: `${secCnt} 核心 + ${blindCnt} 盲区`, m2: "4 大基准指数"
+    },
+    {
+      id: "ipo", no: "03", bar: "#7c3aed",
+      title: "2027 IPO 穿透",
+      desc: "一级市场重磅独角兽估值锚 · 股权连带与多层级二级产业链映射",
+      m1: `${APP.ipos.length} 大独角兽`, m2: "全链条拆解"
+    },
+    {
+      id: "social", no: "04", bar: "#b45309",
+      title: "KOL 与社交雷达",
+      desc: "社交拥挤度三栏分桶 · 精选深研 KOL 跟踪 · 社区线索定量核验",
+      m1: `${APP.kols.length} 位深研 KOL`, m2: `冰点潜伏 ${coldCnt} 只`
+    }
+  ];
 
-      <div class="rail-cap" style="margin-top:8px;"><span>4 大战略主线</span><span class="num">${STOCKS.length}</span></div>
-      ${APP.themes.map(t => {
-        const tCnt = STOCKS.filter(s => s.themeId === t.id).length;
-        return `
-          <div class="tree-head ${isAct('THEME', t.id)?'active':''}" onclick="selectNav('THEME','${t.id}','${t.name}')">
-            <span style="display:flex;align-items:center;"><span class="dot" style="background:${t.color};"></span>${t.short}</span>
-            <span class="cnt num">${tCnt}</span>
-          </div>
-          <div class="tree-children">
-            ${t.subTracks.map(st => {
-              const c = STOCKS.filter(s => s.subTrack === st.name).length;
-              return `<div class="tree-sub ${isAct('SUB', st.name)?'active':''}" onclick="selectNav('SUB','${st.name}','${st.name}')">
-                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${st.name}</span>
-                <span class="cnt num">${c}</span>
-              </div>`;
-            }).join("")}
-          </div>
-        `;
-      }).join("")}
+  document.getElementById("coverASub").textContent = `${APP.meta.issueLabel} · ${STOCKS.length} 只万亿以下美股 · 4 大战略主线`;
+  document.getElementById("coverBMeta").innerHTML = `<div class="num" style="font-size:15px;font-weight:800;color:var(--ink);">${APP.meta.issueLabel}</div><div>${STOCKS.length} 只万亿以下标的 · 4 大模块</div>`;
+
+  document.getElementById("coverAGrid").innerHTML = entries.map(x => `
+    <div class="ca-card" style="--c-bar:${x.bar};" onclick="openSection('${x.id}')">
+      <div>
+        <div class="ca-no num">${x.no}</div>
+        <div class="ca-title">${x.title}</div>
+        <div class="ca-desc">${x.desc}</div>
+      </div>
+      <div class="ca-foot">
+        <div class="ca-metrics num"><span>${x.m1}</span><span style="color:var(--muted);">·</span><span>${x.m2}</span></div>
+        <span class="ca-arrow">→</span>
+      </div>
     </div>
-  ` : "";
+  `).join("");
 
-  document.getElementById("leftRail").innerHTML = `
-    <div class="rail-brand" onclick="goHomeAll()">
-      <span class="brand-mark">ALPHA 27</span>
-      <span class="brand-title">美股展望雷达</span>
+  document.getElementById("coverBList").innerHTML = entries.map(x => `
+    <div class="cb-row" onclick="openSection('${x.id}')">
+      <div class="cb-num num">${x.no}</div>
+      <div>
+        <div class="cb-name">${x.title}</div>
+        <div class="cb-sub">${x.desc}</div>
+      </div>
+      <div class="cb-stat num">${x.m1}<span>${x.m2}</span></div>
+      <div class="cb-arr">→</div>
     </div>
-
-    <div class="rail-cap"><span>全站总目录</span></div>
-    <button class="rail-nav-btn ${activeSection==='work'?'active':''}" onclick="openSection('work', true)">
-      <span>📊 2027 精选标的</span><span class="cnt num">${STOCKS.length}</span>
-    </button>
-    ${workSubTree}
-
-    <button class="rail-nav-btn ${activeSection==='etf'?'active':''}" onclick="openSection('etf')">
-      <span>📈 指数与赛道 ETF</span><span class="cnt num">${(APP.sectorEtfs||[]).length + (APP.blindspotEtfs||[]).length}</span>
-    </button>
-    <button class="rail-nav-btn ${activeSection==='ipo'?'active':''}" onclick="openSection('ipo')">
-      <span>🚀 2027 IPO 穿透</span><span class="cnt num">${APP.ipos.length}</span>
-    </button>
-    <button class="rail-nav-btn ${activeSection==='social'?'active':''}" onclick="openSection('social')">
-      <span>📡 KOL 与社交雷达</span><span class="cnt num">${APP.kols.length}</span>
-    </button>
-  `;
+  `).join("");
 }
 
-function openSection(sec, resetIfAlready=false) {
-  if (sec === "work" && resetIfAlready && activeSection === "work" && nav.kind !== "ALL") {
-    goHomeAll(); return;
-  }
-  activeSection = sec;
-  document.querySelectorAll(".view").forEach(el => el.classList.remove("active"));
-  document.getElementById("view-" + sec).classList.add("active");
-  renderLeftRail();
-  updateBreadcrumb();
+function setCoverStyle(mode) {
+  document.getElementById("cover-A").style.display = mode === "A" ? "block" : "none";
+  document.getElementById("cover-B").style.display = mode === "B" ? "block" : "none";
+  document.getElementById("sw-A").classList.toggle("active", mode === "A");
+  document.getElementById("sw-B").classList.toggle("active", mode === "B");
+}
+
+function openCover() {
+  document.getElementById("screen-app").classList.remove("active");
+  document.getElementById("screen-cover").classList.add("active");
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 
-function updateBreadcrumb(extra="") {
-  const map = { work: "2027 年美股精选标的", etf: "指数与赛道 ETF", ipo: "2027 重磅 IPO 穿透", social: "KOL 与社交雷达" };
-  let html = `<span>ALPHA 27</span> / <strong>${map[activeSection] || ""}</strong>`;
-  if (activeSection === "work" && nav.kind !== "ALL" && !extra) html += ` / <strong>${nav.label}</strong>`;
-  if (extra) html += ` / <strong>${extra}</strong>`;
-  document.getElementById("breadcrumb").innerHTML = html;
+function openSection(sec, resetIfAlready=false) {
+  const inApp = document.getElementById("screen-app").classList.contains("active");
+  if (sec === "work" && resetIfAlready && inApp && activeSection === "work" && nav.kind !== "ALL") {
+    goHomeAll(); return;
+  }
+  activeSection = sec;
+  document.getElementById("screen-cover").classList.remove("active");
+  document.getElementById("screen-app").classList.add("active");
+  document.querySelectorAll(".subview").forEach(el => el.style.display = "none");
+  document.getElementById("view-" + sec).style.display = "block";
+  ["work","etf","ipo","social"].forEach(k => {
+    document.getElementById("tab-" + k).classList.toggle("active", k === sec);
+  });
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+/* ===== 选股工作台专属左侧筛选栏（无任何全站杂项） ===== */
+function renderWorkSide() {
+  const sN = STOCKS.filter(s => s.grade === "S").length;
+  const aN = STOCKS.filter(s => s.grade === "A").length;
+  const bN = STOCKS.filter(s => s.grade === "B").length;
+  const isAct = (k, v) => nav.kind === k && nav.value === v;
+
+  document.getElementById("workSide").innerHTML = `
+    <div class="side-item ${isAct('ALL','ALL')?'active':''}" onclick="goHomeAll()" style="font-weight:800;">
+      <span>全部精选标的</span><span class="cnt num">${STOCKS.length}</span>
+    </div>
+
+    <div class="side-cap"><span>按优先评级</span><span class="num">${sN + aN + bN}</span></div>
+    <div class="side-item ${isAct('GRADE','S')?'active':''}" onclick="selectNav('GRADE','S','S 级 · 核心首选')">
+      <span><span class="sab-ic g-S" style="margin-right:6px;">S</span>核心首选</span><span class="cnt num">${sN}</span>
+    </div>
+    <div class="side-item ${isAct('GRADE','A')?'active':''}" onclick="selectNav('GRADE','A','A 级 · 重点跟踪')">
+      <span><span class="sab-ic g-A" style="margin-right:6px;">A</span>重点跟踪</span><span class="cnt num">${aN}</span>
+    </div>
+    <div class="side-item ${isAct('GRADE','B')?'active':''}" onclick="selectNav('GRADE','B','B 级 · 前沿观察')">
+      <span><span class="sab-ic g-B" style="margin-right:6px;">B</span>前沿观察</span><span class="cnt num">${bN}</span>
+    </div>
+
+    <div class="side-cap" style="margin-top:8px;"><span>4 大战略主线</span><span class="num">${STOCKS.length}</span></div>
+    ${APP.themes.map(t => {
+      const tCnt = STOCKS.filter(s => s.themeId === t.id).length;
+      return `
+        <div class="tree-head ${isAct('THEME', t.id)?'active':''}" onclick="selectNav('THEME','${t.id}','${t.name}')">
+          <span style="display:flex;align-items:center;"><span class="dot" style="background:${t.color};"></span>${t.short}</span>
+          <span class="cnt num">${tCnt}</span>
+        </div>
+        <div class="tree-children">
+          ${t.subTracks.map(st => {
+            const c = STOCKS.filter(s => s.subTrack === st.name).length;
+            return `<div class="tree-sub ${isAct('SUB', st.name)?'active':''}" onclick="selectNav('SUB','${st.name}','${st.name}')">
+              <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${st.name}</span>
+              <span class="cnt num">${c}</span>
+            </div>`;
+          }).join("")}
+        </div>
+      `;
+    }).join("")}
+  `;
 }
 
 function goHomeAll() {
   nav = { ...DEFAULT_NAV };
-  flt = { horizon: "ALL", star: false, deep: false, fin: false, cold: false, bio: false, kol: false, driver: "ALL", div: "ALL", cap: "ALL" };
-  ["tog-h-short","tog-h-mid","tog-h-long","tog-star","tog-deep","tog-fin","tog-cold","tog-bio","tog-kol"].forEach(id => document.getElementById(id).classList.remove("on"));
+  flt = { star: false, deep: false, fin: false, cold: false, bio: false, kol: false, driver: "ALL", div: "ALL", cap: "ALL" };
+  ["tog-star","tog-deep","tog-fin","tog-cold","tog-bio","tog-kol"].forEach(id => document.getElementById(id).classList.remove("on"));
   ["sel-driver","sel-div","sel-cap"].forEach(id => { const el = document.getElementById(id); el.value = "ALL"; el.classList.remove("active-sel"); });
   document.getElementById("globalSearch").value = "";
-  activeSection = "work";
-  document.querySelectorAll(".view").forEach(el => el.classList.remove("active"));
-  document.getElementById("view-work").classList.add("active");
-  renderLeftRail();
+  openSection("work");
+  renderWorkSide();
   renderWorkspace(true);
-  updateBreadcrumb();
 }
 
 function selectNav(kind, value, label) {
-  activeSection = "work";
   nav = { kind, value, label };
-  document.querySelectorAll(".view").forEach(el => el.classList.remove("active"));
-  document.getElementById("view-work").classList.add("active");
-  renderLeftRail();
+  openSection("work");
+  renderWorkSide();
   renderWorkspace(true);
-  updateBreadcrumb();
-  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function jumpByTickers(tickerArr, label) {
@@ -692,11 +902,6 @@ function toggleSearchBox() {
   if (open) inp.focus(); else { inp.value = ""; renderWorkspace(true); }
 }
 
-function toggleHorizon(h) {
-  flt.horizon = (flt.horizon === h) ? "ALL" : h;
-  ["short","mid","long"].forEach(k => document.getElementById("tog-h-" + k).classList.toggle("on", flt.horizon === k));
-  renderWorkspace(true);
-}
 function toggleChip(k) {
   flt[k] = !flt[k];
   document.getElementById("tog-" + k).classList.toggle("on", flt[k]);
@@ -711,8 +916,7 @@ function applySelects() {
   renderWorkspace(true);
 }
 function clearSingleFilter(k) {
-  if (k === "horizon") { flt.horizon = "ALL"; ["short","mid","long"].forEach(x => document.getElementById("tog-h-"+x).classList.remove("on")); }
-  else if (["driver","div","cap"].includes(k)) { flt[k] = "ALL"; const el = document.getElementById("sel-"+k); el.value="ALL"; el.classList.remove("active-sel"); }
+  if (["driver","div","cap"].includes(k)) { flt[k] = "ALL"; const el = document.getElementById("sel-"+k); el.value="ALL"; el.classList.remove("active-sel"); }
   else { flt[k] = false; const el = document.getElementById("tog-"+k); if (el) el.classList.remove("on"); }
   renderWorkspace(true);
 }
@@ -729,7 +933,7 @@ function toggleStar(tkr, ev) {
   localStorage.setItem("alpha2027_stars", JSON.stringify([...STARS]));
   document.getElementById("starNum").textContent = STARS.size;
   renderWorkspace(false);
-  if (document.getElementById("view-detail").classList.contains("active")) openStockDetail(tkr, true);
+  if (document.getElementById("view-detail").style.display === "block") openStockDetail(tkr, true);
 }
 
 function getFiltered() {
@@ -739,7 +943,6 @@ function getFiltered() {
     if (nav.kind === "THEME" && s.themeId !== nav.value) return false;
     if (nav.kind === "SUB" && s.subTrack !== nav.value) return false;
     if (nav.kind === "LIST" && !nav.value.includes(s.ticker)) return false;
-    if (flt.horizon !== "ALL" && s.holdKey !== flt.horizon) return false;
     if (flt.star && !STARS.has(s.ticker)) return false;
     if (flt.deep && !s.isDeepValue) return false;
     if (flt.fin && !s.isStrongFin) return false;
@@ -761,7 +964,7 @@ function rangeBarHTML(low, high, posPct, isIndex=false) {
   const pfx = isIndex ? "" : "$";
   const fmt = v => v == null ? "—" : (isIndex ? Math.round(v).toLocaleString("en-US") : v);
   return `
-    <div class="range-row num" title="52周价格区间位置：${posPct}%">
+    <div class="range-row num">
       <span>${pfx}${fmt(low)}</span>
       <div class="range-bar"><div class="range-fill" style="width:${posPct}%;"></div><div class="range-dot" style="left:${posPct}%;"></div></div>
       <span>${pfx}${fmt(high)}</span>
@@ -779,17 +982,15 @@ function renderWorkspace(animate=false) {
   if (animate) { hb.classList.remove("hit-pop"); void hb.offsetWidth; hb.classList.add("hit-pop"); }
 
   const pills = [];
-  const hNames = { short:"短期事件", mid:"中期波段", long:"长期趋势" };
-  if (flt.horizon !== "ALL") pills.push(["horizon", `持仓: ${hNames[flt.horizon]}`]);
   if (flt.driver !== "ALL") pills.push(["driver", `驱动: ${flt.driver}`]);
   if (flt.div !== "ALL") pills.push(["div", `形态: ${flt.div}`]);
   if (flt.cap !== "ALL") pills.push(["cap", `市值: ${flt.cap}`]);
   if (flt.deep) pills.push(["deep", "回撤>40%"]);
   if (flt.fin) pills.push(["fin", "财务强底牌"]);
-  if (flt.cold) pills.push(["cold", "冰点低拥挤"]);
-  if (flt.bio) pills.push(["bio", "早期Biotech"]);
+  if (flt.cold) pills.push(["cold", "冰点"]);
+  if (flt.bio) pills.push(["bio", "Biotech"]);
   if (flt.kol) pills.push(["kol", "KOL印证"]);
-  if (flt.star) pills.push(["star", "已星标"]);
+  if (flt.star) pills.push(["star", "星标"]);
   document.getElementById("activePills").innerHTML = pills.map(([k, txt]) =>
     `<span class="cond-pill" onclick="clearSingleFilter('${k}')">${txt} ✕</span>`
   ).join("");
@@ -830,17 +1031,17 @@ function renderWorkspace(animate=false) {
               </div>
               ${rangeBarHTML(s.yearLow, s.yearHigh, s.pos52wPct)}
             </div>
-            <button class="star-btn ${isStar?'on':''}" title="星标收藏" onclick="toggleStar('${s.ticker}', event)">${isStar ? '★' : '☆'}</button>
+            <button class="star-btn ${isStar?'on':''}" title="星标" onclick="toggleStar('${s.ticker}', event)">${isStar ? '★' : '☆'}</button>
           </div>
         </div>
 
         <div class="s-mid">
           <div class="s-box-27">
-            <div class="s-box-h" style="color:var(--accent);"><span>2027 上行剧本（${s.driverTag}）</span><span class="num">${s.catalystWindow}</span></div>
+            <div class="s-box-h" style="color:var(--accent);"><span>2027 上行剧本 · ${s.driverTag}</span><span class="num">${s.catalystWindow}</span></div>
             <p class="s-box-p">${s.upside2027}</p>
           </div>
           <div class="s-box-now">
-            <div class="s-box-h" style="color:var(--ink-2);"><span>当下背离与底牌（${s.divergenceType}）</span><span style="color:var(--muted);">${s.riskBadge}</span></div>
+            <div class="s-box-h" style="color:var(--ink-2);"><span>当下背离与底牌 · ${s.divergenceType}</span><span style="color:var(--muted);">${s.riskBadge}</span></div>
             <p class="s-box-p">${s.thesis}</p>
           </div>
         </div>
@@ -865,7 +1066,7 @@ function renderWorkspace(animate=false) {
   `).join("");
 }
 
-/* ===== SVG 图表生成器（1年真实股价曲线 + 季度营收实绩与2027 Q1-Q4推演 + FCF + 安全垫） ===== */
+/* ===== SVG 图表生成器 ===== */
 function svgPriceChart(hist, strokeCol="#1e3a8a", isIndex=false) {
   if (!hist || hist.length < 3) return `<div style="padding:36px;text-align:center;color:var(--muted);">暂无历史收盘序列</div>`;
   const W = 560, H = 200, padL = 54, padR = 18, padT = 18, padB = 28;
@@ -873,11 +1074,7 @@ function svgPriceChart(hist, strokeCol="#1e3a8a", isIndex=false) {
   const minP = Math.min(...prices), maxP = Math.max(...prices);
   const span = (maxP - minP) || 1;
   const plotW = W - padL - padR, plotH = H - padT - padB;
-  const pts = hist.map((x, i) => {
-    const cx = padL + (i / (hist.length - 1)) * plotW;
-    const cy = padT + (1 - (x.p - minP) / span) * plotH;
-    return [cx, cy];
-  });
+  const pts = hist.map((x, i) => [padL + (i / (hist.length - 1)) * plotW, padT + (1 - (x.p - minP) / span) * plotH]);
   const lineD = pts.map((p, i) => `${i===0?'M':'L'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
   const areaD = `${lineD} L${pts[pts.length-1][0].toFixed(1)},${H-padB} L${padL},${H-padB} Z`;
   const pfx = isIndex ? "" : "$";
@@ -914,7 +1111,7 @@ function svgQuarterlyRevChart(s) {
   const act = (s.revTrendQ || []).map(x => ({ lbl: x.d.slice(2), val: x.v, isEst: false }));
   const est = (s.qEst2027 || []).map(x => ({ lbl: x.date.length===7 ? x.date.slice(2) : x.date.slice(2,7), val: x.revM, isEst: true }));
   const all = [...act, ...est];
-  if (!all.length) return `<div style="padding:36px;text-align:center;color:var(--muted);">早期临床阶段暂无显著营收，定价看临床节点</div>`;
+  if (!all.length) return `<div style="padding:36px;text-align:center;color:var(--muted);">早期临床阶段暂无显著营收</div>`;
   const W = 560, H = 200, padT = 26, padB = 30, chartH = H - padT - padB;
   const maxV = Math.max(...all.map(b => Math.abs(b.val || 0)), 1);
   const gap = (W - 24) / all.length;
@@ -923,14 +1120,14 @@ function svgQuarterlyRevChart(s) {
   if (act.length && est.length) {
     const sx = 12 + act.length * gap;
     svg += `<line x1="${sx}" y1="12" x2="${sx}" y2="${H-18}" stroke="#cbd5e1" stroke-dasharray="4 4"/>`;
-    svg += `<text x="${sx/2}" y="12" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">已实现季度实绩</text>`;
-    svg += `<text x="${sx + (W-sx)/2}" y="12" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">2027 未来 4 季推演 (E)</text>`;
+    svg += `<text x="${sx/2}" y="12" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">近 4 季实绩</text>`;
+    svg += `<text x="${sx + (W-sx)/2}" y="12" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">2027 未来 4 季推演</text>`;
   }
   all.forEach((b, i) => {
     const cx = 12 + i * gap + gap / 2;
     const h = Math.max(4, (Math.max(0, b.val || 0) / maxV) * (chartH - 12));
     const y = padT + (chartH - h);
-    svg += `<rect x="${(cx-bw/2).toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="5" fill="${b.isEst?'#f59e0b':'#1e3a8a'}" opacity="${b.isEst?'0.85':'0.88'}" stroke="${b.isEst?'#b45309':'none'}" stroke-dasharray="${b.isEst?'3 2':'none'}"/>`;
+    svg += `<rect x="${(cx-bw/2).toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="5" fill="${b.isEst?'#f59e0b':'#1e3a8a'}" opacity="${b.isEst?'0.85':'0.88'}"/>`;
     svg += `<text x="${cx.toFixed(1)}" y="${(y-5).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="${b.isEst?'#92400e':'#0f172a'}">${fmtMoneyM(b.val)}</text>`;
     svg += `<text x="${cx.toFixed(1)}" y="${H-9}" text-anchor="middle" font-size="10" fill="#64748b">${b.lbl}</text>`;
   });
@@ -971,8 +1168,8 @@ function svgSafetyChart(s) {
       <text x="12" y="80" font-size="13" font-weight="700" fill="#b91c1c">资产负债总债</text>
       <rect x="135" y="64" width="${wDebt}" height="22" rx="6" fill="#f87171"/>
       <text x="${143+wDebt}" y="80" font-size="13" font-weight="800" fill="#b91c1c">${fmtMoneyM(debt)}</text>
-      <text x="12" y="126" font-size="13" font-weight="700" fill="#334155">财务底牌结论</text>
-      <text x="135" y="126" font-size="14" font-weight="800" fill="${cash>=debt?'#047857':'#b45309'}">净现金 ${fmtMoneyM(cash - debt)} · ${s.riskBadge}</text>
+      <text x="12" y="126" font-size="13" font-weight="700" fill="#334155">净现金安全垫</text>
+      <text x="135" y="126" font-size="14" font-weight="800" fill="${cash>=debt?'#047857':'#b45309'}">${fmtMoneyM(cash - debt)} · ${s.riskBadge}</text>
     </svg>
   `;
 }
@@ -983,18 +1180,21 @@ function openStockDetail(tkr, keepScroll=false) {
   if (!s) return;
   if (!keepScroll) {
     lastScrollY = window.scrollY;
-    const act = document.querySelector(".view.active");
-    if (act && act.id !== "view-detail") lastViewBeforeDetail = act.id.replace("view-", "");
+    const vis = ["work","etf","etf-detail","ipo","social"].find(id => document.getElementById("view-" + id).style.display === "block");
+    if (vis) lastViewBeforeDetail = vis;
   }
   closeIpoDrawer();
+  document.getElementById("screen-cover").classList.remove("active");
+  document.getElementById("screen-app").classList.add("active");
+
   const isStar = STARS.has(tkr);
   const tCol = THEME_COL[s.themeId] || "#1e3a8a";
   const relStr = s.relVsEtfDd !== null ? `${s.relVsEtfDd >= 0 ? '+' : ''}${s.relVsEtfDd}%` : "—";
 
   document.getElementById("detailContainer").innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
-      <button class="btn-back" style="font-size:13.5px;padding:6px 14px;" onclick="backFromDetail()">← 返回上一页</button>
-      <button class="star-btn ${isStar?'on':''}" style="width:auto;padding:0 14px;font-size:13px;font-weight:700;" onclick="toggleStar('${s.ticker}', event)">${isStar ? '★ 已加入星标精筛' : '☆ 加入星标精筛'}</button>
+      <button class="btn-back" style="font-size:13.5px;padding:6px 14px;" onclick="backFromDetail()">← 返回</button>
+      <button class="star-btn ${isStar?'on':''}" style="width:auto;padding:0 14px;font-size:13px;font-weight:700;" onclick="toggleStar('${s.ticker}', event)">${isStar ? '★ 已星标' : '☆ 星标'}</button>
     </div>
 
     <div class="detail-hero" style="--d-col:${tCol};">
@@ -1008,7 +1208,7 @@ function openStockDetail(tkr, keepScroll=false) {
           ${s.bioTier ? `<span class="pill p-bio">${s.bioTier}</span>` : ""}
         </div>
         <div style="font-size:13px;color:var(--muted);margin-top:7px;">
-          ${s.nameEn} ｜ ${s.themeShort} · <strong>${s.subTrack}</strong> ｜ 市值 ${s.capTier} $${s.marketCapB}B ｜ 对标 ${s.benchEtf} (${relStr}) ｜ ${s.socialHeat}
+          ${s.nameEn} ｜ ${s.themeShort} · <strong>${s.subTrack}</strong> ｜ ${s.capTier} $${s.marketCapB}B ｜ vs ${s.benchEtf} (${relStr}) ｜ ${s.socialHeat}
         </div>
       </div>
       <div style="text-align:right;min-width:230px;">
@@ -1017,21 +1217,19 @@ function openStockDetail(tkr, keepScroll=false) {
       </div>
     </div>
 
-    <!-- 核心多周期涨跌幅横条（聚焦买卖股价！） -->
     <div class="perf-grid">
-      <div class="pf-tile"><div class="k">近 1 周涨跌幅</div><div class="v num">${fmtPct(s.chg1wPct)}</div></div>
-      <div class="pf-tile"><div class="k">近 1 月涨跌幅</div><div class="v num">${fmtPct(s.chg1mPct)}</div></div>
-      <div class="pf-tile"><div class="k">近 3 月涨跌幅</div><div class="v num">${fmtPct(s.chg3mPct)}</div></div>
-      <div class="pf-tile"><div class="k">近 1 年涨跌幅</div><div class="v num">${fmtPct(s.chg1yPct)}</div></div>
+      <div class="pf-tile"><div class="k">近 1 周</div><div class="v num">${fmtPct(s.chg1wPct)}</div></div>
+      <div class="pf-tile"><div class="k">近 1 月</div><div class="v num">${fmtPct(s.chg1mPct)}</div></div>
+      <div class="pf-tile"><div class="k">近 3 月</div><div class="v num">${fmtPct(s.chg3mPct)}</div></div>
+      <div class="pf-tile"><div class="k">近 1 年</div><div class="v num">${fmtPct(s.chg1yPct)}</div></div>
       <div class="pf-tile"><div class="k">距 52 周高点</div><div class="v num" style="color:var(--accent-2);">${s.drawdownPct}%</div></div>
-      <div class="pf-tile"><div class="k">当前估值底牌</div><div class="v num" style="font-size:18px;color:var(--accent);">${s.valBadge}</div></div>
+      <div class="pf-tile"><div class="k">当前估值</div><div class="v num" style="font-size:18px;color:var(--accent);">${s.valBadge}</div></div>
     </div>
 
-    <!-- 持仓周期决策与未来股价推演（第一顺位！） -->
     <div class="thesis-grid">
       <div class="t-panel" style="background:#f8faff;border-color:#dbeafe;">
-        <h3>为什么判为【${s.holdLabel}】与未来股价演进推演</h3>
-        <p style="font-size:14.5px;color:var(--ink);margin-bottom:10px;"><strong>持仓周期依据：</strong>${s.holdReason}</p>
+        <h3>${s.holdLabel} · 未来股价推演</h3>
+        <p style="font-size:14.5px;color:var(--ink);margin-bottom:10px;"><strong>持仓依据：</strong>${s.holdReason}</p>
         <p style="font-size:14.5px;color:var(--ink-2);line-height:1.7;">${s.pricePath}</p>
       </div>
       <div class="t-panel">
@@ -1043,73 +1241,68 @@ function openStockDetail(tkr, keepScroll=false) {
       </div>
     </div>
 
-    <!-- 2×2 实证图表：1年真实股价走势 + 按季度营收实绩与2027 Q1-Q4推演 + FCF + 安全垫 -->
     <div class="charts-2x2">
       <div class="chart-card">
         <div class="chart-head">
-          <span class="chart-title">① 近 1 年真实股价走势图（周频收盘）</span>
+          <span class="chart-title">近 1 年股价走势</span>
           <span class="pill p-pullback num">52周分位 ${s.pos52wPct}%</span>
         </div>
         ${svgPriceChart(s.history1y, tCol)}
-        <div class="chart-note"><strong>股价位置注释：</strong>结合上方 1周/1月/3月涨跌幅观察筹码走势——深回撤配左侧企稳适合波段潜伏，突破区间上沿配合季度催化适合顺势持有。</div>
       </div>
 
       <div class="chart-card">
         <div class="chart-head">
-          <span class="chart-title">② 按季度营收实绩（近4季）+ 2027 未来 4 季推演</span>
+          <span class="chart-title">按季度营收实绩与 2027 推演</span>
           <span class="pill p-muted">${s.qEstSource}</span>
         </div>
         ${svgQuarterlyRevChart(s)}
-        <div class="chart-note"><strong>季度节奏注释：</strong>蓝色为已披露单季真实营收，琥珀色为 2027 未来四个季度一致预期推演——精准匹配短期/中期/长期不同持股周期的财报检验点。</div>
       </div>
 
       <div class="chart-card">
         <div class="chart-head">
-          <span class="chart-title">③ 近 4 季自由现金流（FCF）造血走势</span>
+          <span class="chart-title">近 4 季自由现金流（FCF）</span>
           <span class="pill p-muted num">TTM ${fmtMoneyM(s.ttmFcfM)}</span>
         </div>
         ${svgFcfChart(s)}
-        <div class="chart-note"><strong>造血注释：</strong>${s.thesis}</div>
+        <div class="chart-note">${s.thesis}</div>
       </div>
 
       <div class="chart-card">
         <div class="chart-head">
-          <span class="chart-title">④ 资产负债安全垫与行业印证</span>
+          <span class="chart-title">现金与债务安全垫</span>
           <span class="pill p-muted">${s.riskBadge}</span>
         </div>
         ${svgSafetyChart(s)}
-        <div class="chart-note"><strong>风控与产业印证：</strong>${s.riskDetail} ｜ ${s.primarySignal}</div>
+        <div class="chart-note">${s.riskDetail} ｜ ${s.primarySignal}</div>
       </div>
     </div>
 
     <div class="t-panel">
-      <h3 style="color:var(--ink);">📝 我的个人交易计划与研究笔记（保存在本机浏览器）</h3>
-      <textarea class="note" id="detailNote" placeholder="记录你的计划买点、分批节奏、目标止盈区间与止损位...">${localStorage.getItem("alpha2027_note_" + tkr) || ""}</textarea>
+      <h3 style="color:var(--ink);">个人交易笔记</h3>
+      <textarea class="note" id="detailNote" placeholder="记录计划买点、仓位与止损位...">${localStorage.getItem("alpha2027_note_" + tkr) || ""}</textarea>
       <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;">
         <span id="detailSaveTip" style="font-size:13px;color:var(--green);font-weight:700;"></span>
-        <button class="btn btn-ink" onclick="saveDetailNote('${s.ticker}')">保存个人笔记</button>
+        <button class="btn btn-ink" onclick="saveDetailNote('${s.ticker}')">保存</button>
       </div>
     </div>
   `;
 
-  document.querySelectorAll(".view").forEach(el => el.classList.remove("active"));
-  document.getElementById("view-detail").classList.add("active");
-  updateBreadcrumb(`${s.ticker} · ${s.nameZh}`);
+  document.querySelectorAll(".subview").forEach(el => el.style.display = "none");
+  document.getElementById("view-detail").style.display = "block";
   if (!keepScroll) window.scrollTo({ top: 0, behavior: "instant" });
 }
 
 function backFromDetail() {
-  document.querySelectorAll(".view").forEach(el => el.classList.remove("active"));
-  document.getElementById("view-" + (lastViewBeforeDetail || "work")).classList.add("active");
-  updateBreadcrumb();
+  document.querySelectorAll(".subview").forEach(el => el.style.display = "none");
+  document.getElementById("view-" + (lastViewBeforeDetail || "work")).style.display = "block";
   window.scrollTo({ top: lastScrollY, behavior: "instant" });
 }
 function saveDetailNote(tkr) {
   localStorage.setItem("alpha2027_note_" + tkr, document.getElementById("detailNote").value);
-  document.getElementById("detailSaveTip").textContent = "已保存到本机浏览器 ✓";
+  document.getElementById("detailSaveTip").textContent = "已保存 ✓";
 }
 
-/* ===== VIEW 2: 指数与去重主题ETF + 池外潜力公司 + 盲区雷达（绝不跳回工作台！） ===== */
+/* ===== VIEW 2: 指数与赛道 ETF（极简去废话） ===== */
 function renderEtfCardHTML(e, isBlind=false) {
   const poolStocks = STOCKS.filter(s => s.benchEtf === e.symbol);
   const ddColor = e.drawdownPct <= -25 ? "var(--accent-2)" : (e.drawdownPct >= -8 ? "var(--green)" : "var(--amber)");
@@ -1128,8 +1321,12 @@ function renderEtfCardHTML(e, isBlind=false) {
         <span>1周 ${fmtPct(e.chg1wPct)} · 1月 ${fmtPct(e.chg1mPct)} · 3月 ${fmtPct(e.chg3mPct)}</span>
       </div>
       <div class="pot-wrap">
-        <div class="pot-cap">${isBlind ? '✨ 盲区潜力发掘标的（尚未入池）' : `✨ 池外潜力观察股（池内已选 ${poolStocks.length} 只）`}</div>
+        <div class="pot-cap">池外潜力标的</div>
         ${pots.map(p => `<div class="pot-item"><strong class="num" style="color:var(--accent);">${p.t}</strong> ${p.n} <span style="color:var(--muted);">· ${p.why}</span></div>`).join("")}
+      </div>
+      <div class="etf-card-foot">
+        <span class="num">${isBlind ? '盲区雷达' : `池内关联 ${poolStocks.length} 只`}</span>
+        <span>→</span>
       </div>
     </div>
   `;
@@ -1137,7 +1334,6 @@ function renderEtfCardHTML(e, isBlind=false) {
 
 function renderETFView() {
   document.getElementById("macroSummaryTxt").textContent = APP.meta.macroSummary;
-  document.getElementById("macroFreshTxt").textContent = APP.meta.macroFreshness;
   document.getElementById("macroBar").innerHTML = (APP.meta.macroBar || []).map(m => `
     <div class="m-tile"><div class="mk">${m.k}</div><div class="mv num" style="color:${m.c};">${m.v}</div></div>
   `).join("");
@@ -1173,7 +1369,7 @@ function renderETFView() {
   document.getElementById("blindspotGrid").innerHTML = (APP.blindspotEtfs || []).map(e => renderEtfCardHTML(e, true)).join("");
 }
 
-/* 全屏赛道 ETF 独立洞察页（绝不跳回工作台！） */
+/* 全屏赛道 ETF 独立洞察页 */
 function openEtfDetail(sym) {
   const e = EMAP[sym];
   if (!e) return;
@@ -1191,9 +1387,9 @@ function openEtfDetail(sym) {
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
           <span class="num" style="font-size:28px;font-weight:800;">${e.symbol}</span>
           <span style="font-size:21px;font-weight:800;color:var(--ink-2);">${e.nameZh}</span>
-          <span class="pill ${isBlind?'p-event':'p-pullback'}">${isBlind ? '🧭 池外盲区雷达赛道' : e.signal}</span>
+          <span class="pill ${isBlind?'p-event':'p-pullback'}">${isBlind ? '盲区雷达' : e.signal}</span>
         </div>
-        <div style="font-size:13.5px;color:var(--muted);margin-top:6px;">覆盖赛道：${e.track}</div>
+        <div style="font-size:13.5px;color:var(--muted);margin-top:6px;">${e.track}</div>
       </div>
       <div style="text-align:right;min-width:220px;">
         <div class="num" style="font-size:30px;font-weight:800;">$${e.price} <span style="font-size:17px;color:var(--accent-2);">(${e.drawdownPct}%)</span></div>
@@ -1202,25 +1398,25 @@ function openEtfDetail(sym) {
     </div>
 
     <div class="perf-grid">
-      <div class="pf-tile"><div class="k">近 1 周涨跌</div><div class="v num">${fmtPct(e.chg1wPct)}</div></div>
-      <div class="pf-tile"><div class="k">近 1 月涨跌</div><div class="v num">${fmtPct(e.chg1mPct)}</div></div>
-      <div class="pf-tile"><div class="k">近 3 月涨跌</div><div class="v num">${fmtPct(e.chg3mPct)}</div></div>
-      <div class="pf-tile"><div class="k">近 1 年涨跌</div><div class="v num">${fmtPct(e.chg1yPct)}</div></div>
+      <div class="pf-tile"><div class="k">近 1 周</div><div class="v num">${fmtPct(e.chg1wPct)}</div></div>
+      <div class="pf-tile"><div class="k">近 1 月</div><div class="v num">${fmtPct(e.chg1mPct)}</div></div>
+      <div class="pf-tile"><div class="k">近 3 月</div><div class="v num">${fmtPct(e.chg3mPct)}</div></div>
+      <div class="pf-tile"><div class="k">近 1 年</div><div class="v num">${fmtPct(e.chg1yPct)}</div></div>
       <div class="pf-tile"><div class="k">距 52 周高点</div><div class="v num" style="color:var(--accent-2);">${e.drawdownPct}%</div></div>
-      <div class="pf-tile"><div class="k">相对标普 500 剪刀差</div><div class="v num">${fmtPct(e.relSpxDd)}</div></div>
+      <div class="pf-tile"><div class="k">相对标普 500</div><div class="v num">${fmtPct(e.relSpxDd)}</div></div>
     </div>
 
     <div class="chart-card" style="margin-bottom:20px;">
       <div class="chart-head">
-        <span class="chart-title">${e.symbol} 近 1 年真实股价走势（周频收盘）</span>
-        <span class="pill p-muted num">52周区间 $${e.yearLow} – $${e.yearHigh}</span>
+        <span class="chart-title">${e.symbol} 近 1 年走势</span>
+        <span class="pill p-muted num">52周 $${e.yearLow} – $${e.yearHigh}</span>
       </div>
       ${svgPriceChart(e.history1y, isBlind ? "#b45309" : "#1e3a8a")}
     </div>
 
     <div class="thesis-grid">
       <div class="t-panel" style="background:#fffdf7;border-color:#fde68a;">
-        <h3 style="color:var(--amber);">✨ 池外潜力发掘公司（尚未纳入 71 票池 · 查漏补缺）</h3>
+        <h3 style="color:var(--amber);">池外潜力公司</h3>
         ${pots.map(p => `
           <div style="background:#fff;border:1px solid #f3e8c8;border-radius:10px;padding:12px 15px;margin-bottom:10px;">
             <div style="font-size:15.5px;font-weight:800;color:var(--ink);"><span class="num" style="color:var(--accent);">${p.t}</span> · ${p.n}</div>
@@ -1230,7 +1426,7 @@ function openEtfDetail(sym) {
       </div>
 
       <div class="t-panel">
-        <h3 style="color:var(--ink);">池内已收录该赛道核心标的（${poolStocks.length} 只 · 点击直接看个股全屏走势）</h3>
+        <h3 style="color:var(--ink);">池内已收录标的（${poolStocks.length} 只）</h3>
         ${poolStocks.length ? poolStocks.map(s => `
           <div class="k-row" style="margin-bottom:8px;" onclick="openStockDetail('${s.ticker}')">
             <div>
@@ -1244,14 +1440,13 @@ function openEtfDetail(sym) {
               <span style="font-size:11.5px;">1M ${fmtPct(s.chg1mPct)} · 3M ${fmtPct(s.chg3mPct)}</span>
             </div>
           </div>
-        `).join("") : `<div style="padding:24px;color:var(--muted);font-size:14px;">该赛道目前属于【池外盲区雷达】，若左侧 3 只潜力标的或行业景气拐点确认，可在下周六更新时一键扩充进核心标的池！</div>`}
+        `).join("") : `<div style="padding:24px;color:var(--muted);font-size:14px;">当前主池尚未覆盖该细分方向，可从左侧 3 只潜力标的择优纳入。</div>`}
       </div>
     </div>
   `;
 
-  document.querySelectorAll(".view").forEach(el => el.classList.remove("active"));
-  document.getElementById("view-etf-detail").classList.add("active");
-  updateBreadcrumb(`${e.symbol} · ${e.nameZh}`);
+  document.querySelectorAll(".subview").forEach(el => el.style.display = "none");
+  document.getElementById("view-etf-detail").style.display = "block";
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 
@@ -1276,7 +1471,7 @@ function renderIPOView() {
       <div style="margin-bottom:10px;"><span class="pill ${x.rhythmType==='warn'?'p-warn':'p-buy'}">${x.rhythmTag}</span></div>
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:10px;border-top:1px solid #f1f5f9;">
         <div>${x.coreTickers.slice(0, 7).map(t => `<span class="tkr-chip" onclick="event.stopPropagation();openStockDetail('${t}')">${t}</span>`).join("")}</div>
-        <span style="font-size:12.5px;font-weight:700;color:var(--accent);">展开 ${x.layers.length} 层全产业链 →</span>
+        <span style="font-size:12.5px;font-weight:700;color:var(--accent);">${x.layers.length} 层产业链 →</span>
       </div>
     </div>
   `).join("");
@@ -1295,7 +1490,7 @@ function openIpoDrawer(id) {
       <span class="pill ${x.rhythmType==='warn'?'p-warn':'p-buy'}">${x.rhythmTag}</span>
       <button class="btn btn-ink" style="margin-left:auto;" onclick='jumpByTickers(${JSON.stringify(allPool)}, "${x.name.split("（")[0]} · 关联标的")'>查看全部 ${allPool.length} 只 →</button>
     </div>
-    <div class="d-box" style="background:#f8faff;border-color:#e0e7ff;"><h4>上市对二级市场的定价冲击</h4><p style="font-size:14px;">${x.overview}</p><p style="font-size:12.5px;color:var(--muted);margin-top:6px;"><strong>节奏纪律：</strong>${x.rhythmNote}</p></div>
+    <div class="d-box" style="background:#f8faff;border-color:#e0e7ff;"><h4>定价冲击与节奏</h4><p style="font-size:14px;">${x.overview}</p><p style="font-size:12.5px;color:var(--muted);margin-top:6px;">${x.rhythmNote}</p></div>
     <div class="d-box"><h4>股权连带与生态绑定</h4><p style="font-size:14px;">${x.equityDetail}</p></div>
     ${x.layers.map(l => `
       <div class="d-box">
@@ -1305,7 +1500,7 @@ function openIpoDrawer(id) {
         </div>
         <p style="font-size:13.5px;color:var(--ink-2);margin-bottom:7px;">${l.logic}</p>
         <div style="font-size:12.5px;margin-bottom:4px;"><strong>池内核心：</strong>${l.pool.map(t => `<span class="tkr-chip" onclick="openStockDetail('${t}')">${t}</span>`).join("")}</div>
-        <div style="font-size:12px;color:var(--muted);"><strong>产业链延伸观察：</strong>${l.ext}</div>
+        <div style="font-size:12px;color:var(--muted);"><strong>产业链延伸：</strong>${l.ext}</div>
       </div>
     `).join("")}
   `;
@@ -1319,9 +1514,9 @@ function linkTickers(text) {
 }
 function renderSocialView() {
   const buckets = [
-    { title: "❄️ 冰点潜伏（低拥挤）", color: "#047857", items: [] },
-    { title: "🌤️ 温和升温（健康换手）", color: "#1e3a8a", items: [] },
-    { title: "🔥 高热警戒（防追高）", color: "#b91c1c", items: [] },
+    { title: "❄️ 冰点潜伏", color: "#047857", items: [] },
+    { title: "🌤️ 温和升温", color: "#1e3a8a", items: [] },
+    { title: "🔥 高热警戒", color: "#b91c1c", items: [] },
   ];
   STOCKS.forEach(s => {
     if (s.socialHeat.includes("冰点")) buckets[0].items.push(s);
