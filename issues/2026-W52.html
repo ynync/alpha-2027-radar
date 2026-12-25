@@ -147,6 +147,45 @@
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
   }
   .ih-left { display: flex; align-items: center; gap: 18px; min-width: 0; }
+  .ih-right, .cover-top-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .hdr-backup-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 6px 11px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong);
+    background: var(--surface); color: var(--ink-2); font-size: 13px; font-weight: 700;
+    cursor: pointer; white-space: nowrap; transition: all .14s;
+  }
+  .hdr-backup-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-bg); }
+  .backup-backdrop {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(15, 23, 42, .38); backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center; padding: 18px;
+  }
+  .backup-backdrop.open { display: flex; }
+  .backup-modal {
+    width: 100%; max-width: 450px; background: var(--surface);
+    border: 1px solid var(--border); border-radius: var(--radius-lg);
+    box-shadow: 0 22px 54px rgba(15, 23, 42, .18); padding: 22px 24px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .bm-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .bm-title { font-size: 17px; font-weight: 800; color: var(--ink); display: inline-flex; align-items: center; gap: 7px; }
+  .bm-close {
+    width: 30px; height: 30px; border-radius: var(--radius-sm); border: 1px solid var(--border);
+    background: var(--surface-soft); color: var(--muted); cursor: pointer; font-size: 16px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .bm-close:hover { border-color: var(--accent); color: var(--accent); }
+  .bm-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    background: var(--surface-soft); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 14px;
+  }
+  .bm-stat-k { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .bm-stat-v { font-size: 20px; font-weight: 800; color: var(--ink); margin-top: 2px; }
+  .bm-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .bm-actions .btn { justify-content: center; padding: 9.5px 12px; }
+  .bm-opt { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--muted); cursor: pointer; user-select: none; }
+  .bm-tip { font-size: 12.5px; color: var(--muted); line-height: 1.55; background: var(--box-now-bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 9px 11px; }
+  .bm-msg { font-size: 13px; font-weight: 700; min-height: 18px; }
   .home-btn {
     display: inline-flex; align-items: center; gap: 6px;
     padding: 6px 13px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong);
@@ -627,7 +666,12 @@
           </span>
           <span class="num" style="font-size:14px;font-weight:700;color:var(--muted);" id="coverIssueTxt"></span>
         </div>
-        <select id="issueSelectCover" class="issue-select num" onchange="switchIssue(this.value)"></select>
+        <div class="cover-top-right">
+          <button class="hdr-backup-btn" onclick="openBackupModal()" title="导出或导入我的星标与单票笔记">
+            <span class="svg-ic" id="icBackupCover"></span>星标/笔记
+          </button>
+          <select id="issueSelectCover" class="issue-select num" onchange="switchIssue(this.value)"></select>
+        </div>
       </div>
 
       <div class="cover-b-box">
@@ -660,7 +704,12 @@
         <button class="top-tab" id="tab-social" onclick="openSection('social')"><span class="svg-ic" id="icTabSocial"></span>KOL 与社交雷达</button>
       </nav>
     </div>
-    <select id="issueSelectApp" class="issue-select num" onchange="switchIssue(this.value)"></select>
+    <div class="ih-right">
+      <button class="hdr-backup-btn" onclick="openBackupModal()" title="导出或导入我的星标与单票笔记">
+        <span class="svg-ic" id="icBackupApp"></span>星标/笔记
+      </button>
+      <select id="issueSelectApp" class="issue-select num" onchange="switchIssue(this.value)"></select>
+    </div>
   </header>
 
   <div class="page-wrap">
@@ -880,6 +929,36 @@
   </div>
 </div>
 
+<div id="backupModal" class="backup-backdrop" onclick="if(event.target===this) closeBackupModal()">
+  <div class="backup-modal" role="dialog" aria-modal="true" aria-label="星标与笔记备份">
+    <div class="bm-head">
+      <div class="bm-title"><span class="svg-ic" id="icBackupModal"></span>星标与单票笔记备份</div>
+      <button class="bm-close" onclick="closeBackupModal()" aria-label="关闭">×</button>
+    </div>
+    <div class="bm-stats">
+      <div>
+        <div class="bm-stat-k">当前已星标</div>
+        <div class="bm-stat-v num" id="bmStarCnt">0 只</div>
+      </div>
+      <div>
+        <div class="bm-stat-k">已写单票笔记</div>
+        <div class="bm-stat-v num" id="bmNoteCnt">0 篇</div>
+      </div>
+    </div>
+    <div class="bm-actions">
+      <button class="btn btn-ink" onclick="exportUserBackup()"><span class="svg-ic" id="icBackupDown"></span>导出备份 (.json)</button>
+      <button class="btn" onclick="triggerBackupImport()"><span class="svg-ic" id="icBackupUp"></span>导入恢复 (.json)</button>
+    </div>
+    <label class="bm-opt">
+      <input type="checkbox" id="bmReplaceChk" />
+      <span>导入时覆盖清空本机原有星标与笔记（默认智能合并保留）</span>
+    </label>
+    <div class="bm-tip">星标与笔记保存在当前浏览器本地，每周自动更新页面不会丢失；换设备或换浏览器时，可在此导出 JSON 文件后一键导入同步。</div>
+    <div class="bm-msg" id="bmStatusMsg"></div>
+    <input type="file" id="backupFileInput" accept=".json,application/json" style="display:none;" onchange="handleBackupImport(this)" />
+  </div>
+</div>
+
 <footer>
   <span id="footLeft"></span>
   <span>免责声明：个人投研记录，不构成任何证券买卖建议；投资有风险，请独立审慎决策。</span>
@@ -929,6 +1008,8 @@ const ICON_PATHS = {
   cards: `<rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/>`,
   table: `<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="9" x2="9" y2="21"/>`,
   download: `<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>`,
+  upload: `<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>`,
+  bookmark: `<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>`,
   rotate: `<polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>`,
   cpu: `<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/>`,
   zap: `<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>`,
@@ -1082,6 +1163,11 @@ function mountStaticIcons() {
     icCard: ic("cards", 14),
     icTable: ic("table", 14),
     icExport: ic("download", 14),
+    icBackupCover: ic("bookmark", 14),
+    icBackupApp: ic("bookmark", 14),
+    icBackupModal: ic("bookmark", 16),
+    icBackupDown: ic("download", 14),
+    icBackupUp: ic("upload", 14),
     icReset: ic("rotate", 13),
     icQuad: ic("activity", 17),
     icIpoMap: ic("network", 17),
@@ -1161,7 +1247,8 @@ function init() {
     <span class="eh-stat-chip">S 级核心 <strong class="num">${sCnt}</strong> 只</span>
   `;
 
-  renderIssueSelects();
+  renderIssueSelects(APP.issues || []);
+  syncLatestIssues();
   renderCover();
   renderWorkSide();
   renderWorkspace(false);
@@ -1170,8 +1257,8 @@ function init() {
   renderSocialView();
 }
 
-function renderIssueSelects() {
-  const issues = APP.issues || [];
+function renderIssueSelects(list) {
+  const issues = (Array.isArray(list) && list.length) ? list : (APP.issues || []);
   const inSub = window.location.pathname.includes("/issues/");
   const pfx = inSub ? "../" : "";
   const opts = issues.map((it, idx) => {
@@ -1182,10 +1269,122 @@ function renderIssueSelects() {
   document.getElementById("issueSelectCover").innerHTML = opts;
   document.getElementById("issueSelectApp").innerHTML = opts;
 }
+async function syncLatestIssues() {
+  if (window.location.protocol === "file:" || window.location.pathname.endsWith("dashboard.html")) return;
+  try {
+    const inSub = window.location.pathname.includes("/issues/");
+    const pfx = inSub ? "../" : "";
+    const resp = await fetch(`${pfx}issues_index.json?t=${Date.now()}`, { cache: "no-store" });
+    if (!resp.ok) return;
+    const remote = await resp.json();
+    if (Array.isArray(remote) && remote.length) {
+      renderIssueSelects(remote);
+    }
+  } catch (e) { /* 离线或本地静态打开时静默保留内置期次 */ }
+}
 function switchIssue(href) {
   if (!href) return;
   if (window.location.protocol === "file:" || window.location.pathname.endsWith("dashboard.html")) return;
   window.location.href = href;
+}
+
+/* ===== 我的星标 & 单票笔记一键备份/恢复（导出/导入 JSON） ===== */
+function collectUserBackup() {
+  const notes = {};
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith("alpha2027_note_")) {
+      const val = localStorage.getItem(k) || "";
+      if (val.trim()) notes[k.slice("alpha2027_note_".length)] = val;
+    }
+  }
+  return {
+    app: "alpha-2027",
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    stars: [...STARS].sort(),
+    notes,
+  };
+}
+function refreshBackupStats() {
+  const bk = collectUserBackup();
+  document.getElementById("bmStarCnt").textContent = `${bk.stars.length} 只`;
+  document.getElementById("bmNoteCnt").textContent = `${Object.keys(bk.notes).length} 篇`;
+}
+function openBackupModal() {
+  refreshBackupStats();
+  document.getElementById("bmStatusMsg").textContent = "";
+  document.getElementById("backupModal").classList.add("open");
+}
+function closeBackupModal() {
+  document.getElementById("backupModal").classList.remove("open");
+}
+function exportUserBackup() {
+  const bk = collectUserBackup();
+  const blob = new Blob([JSON.stringify(bk, null, 2)], { type: "application/json;charset=utf-8;" });
+  const a = document.createElement("a");
+  const d = new Date().toISOString().slice(0, 10);
+  a.href = URL.createObjectURL(blob);
+  a.download = `alpha_2027_stars_notes_${d}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  const msg = document.getElementById("bmStatusMsg");
+  msg.style.color = "var(--green)";
+  msg.textContent = `已导出 ${bk.stars.length} 只星标与 ${Object.keys(bk.notes).length} 篇笔记 ✓`;
+}
+function triggerBackupImport() {
+  const inp = document.getElementById("backupFileInput");
+  inp.value = "";
+  inp.click();
+}
+function handleBackupImport(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const msg = document.getElementById("bmStatusMsg");
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(String(reader.result || "{}"));
+      if (!parsed || (!Array.isArray(parsed.stars) && typeof parsed.notes !== "object")) {
+        throw new Error("格式不匹配，请选择从本页面导出的 JSON 备份文件");
+      }
+      const replaceMode = document.getElementById("bmReplaceChk").checked;
+      if (replaceMode) {
+        STARS = new Set();
+        const toDel = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith("alpha2027_note_")) toDel.push(k);
+        }
+        toDel.forEach(k => localStorage.removeItem(k));
+      }
+      const incomingStars = Array.isArray(parsed.stars) ? parsed.stars.filter(t => typeof t === "string" && t.trim()) : [];
+      incomingStars.forEach(t => STARS.add(t.trim().toUpperCase()));
+      localStorage.setItem("alpha2027_stars", JSON.stringify([...STARS]));
+
+      let importedNotes = 0;
+      if (parsed.notes && typeof parsed.notes === "object") {
+        Object.entries(parsed.notes).forEach(([tkr, text]) => {
+          if (typeof text === "string" && text.trim()) {
+            localStorage.setItem("alpha2027_note_" + String(tkr).trim().toUpperCase(), text);
+            importedNotes++;
+          }
+        });
+      }
+      document.getElementById("starNum").textContent = STARS.size;
+      renderWorkspace(false);
+      if (currentDetailTicker && document.getElementById("view-detail").style.display === "block") {
+        openStock(currentDetailTicker, true);
+      }
+      refreshBackupStats();
+      msg.style.color = "var(--green)";
+      msg.textContent = `${replaceMode ? "已覆盖恢复" : "已智能合并"}：星标 ${incomingStars.length} 只、笔记 ${importedNotes} 篇 ✓`;
+    } catch (err) {
+      msg.style.color = "var(--red)";
+      msg.textContent = "导入失败：" + (err.message || "文件解析错误");
+    }
+  };
+  reader.readAsText(file, "utf-8");
 }
 
 /* ===== 方案 B 目录封面 ===== */
@@ -1903,7 +2102,10 @@ function openStockDetail(tkr, keepScroll=false) {
     </div>
 
     <div class="t-panel">
-      <h3 style="color:var(--ink);">个人交易笔记</h3>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+        <h3 style="color:var(--ink);margin-bottom:0;">个人交易笔记</h3>
+        <button class="btn" style="padding:4.5px 10px;font-size:12.5px;" onclick="openBackupModal()">导出 / 导入备份</button>
+      </div>
       <textarea class="note" id="detailNote" placeholder="记录计划买点、仓位与止损位...">${localStorage.getItem("alpha2027_note_" + tkr) || ""}</textarea>
       <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;">
         <span id="detailSaveTip" style="font-size:13px;color:var(--green);font-weight:700;"></span>
