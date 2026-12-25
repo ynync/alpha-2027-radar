@@ -650,6 +650,141 @@
   .tkr-chip:hover { background: var(--accent); color: #fff; }
 
   footer { margin-top: auto; border-top: 1px solid var(--border); background: var(--surface); padding: 14px 28px; font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  /* ===== 手机端专属组件默认态（桌面宽屏零改动） ===== */
+  .mobile-side-toggle { display: none; }
+  .mobile-swipe-hint { display: none; }
+  .heat-lbl-short { display: none; }
+
+  /* ===== 方案 A+：平板/手机赛道树折叠抽屉（<= 1020px） ===== */
+  @media (max-width: 1020px) {
+    .work-side { padding: 0; overflow: hidden; }
+    .mobile-side-toggle {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      width: 100%; border: none; background: var(--surface);
+      padding: 11px 14px; font-size: 14px; font-weight: 800; color: var(--ink);
+      cursor: pointer; text-align: left;
+    }
+    .mobile-side-toggle .mst-left { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
+    .mobile-side-toggle .mst-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mobile-side-toggle .mst-act {
+      font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-bg);
+      border: 1px solid var(--accent-bd); padding: 3px 9px; border-radius: 99px; flex-shrink: 0;
+    }
+    .work-side-body {
+      display: none; padding: 8px 12px 14px; border-top: 1px solid var(--border);
+      max-height: 60vh; overflow-y: auto;
+    }
+    .work-side.open .work-side-body { display: block; }
+  }
+
+  /* ===== 方案 A+：手机竖屏靶向精修（<= 768px，桌面宽屏一像素不动） ===== */
+  @media (max-width: 768px) {
+    html, body { overflow-x: clip; }
+    .page-wrap { width: 100%; padding: 12px 12px 68px; }
+    footer { padding: 14px 14px 56px; font-size: 12px; }
+
+    /* 封面紧凑排版，提升首屏装填率 */
+    .cover-wrap { padding: 14px 12px 58px; }
+    .cover-top { margin-bottom: 12px; gap: 8px; }
+    .cover-top-right { width: 100%; justify-content: space-between; gap: 6px; }
+    .cover-top-right .issue-select { flex: 1; min-width: 0; font-size: 12.5px; padding: 6px 8px; }
+    .cover-b-box { padding: 18px 15px 20px; }
+    .cb-header { padding-bottom: 14px; margin-bottom: 6px; gap: 10px; }
+    .cb-head-left { min-width: 0; width: 100%; }
+    .cb-title { font-size: 27px; letter-spacing: -.5px; }
+    .cb-meta-inline { font-size: 12.5px; gap: 4px 8px; margin-top: 8px; }
+    .cover-art { width: 146px; height: 88px; margin: 0 auto; }
+    .cb-row { padding: 14px 8px; gap: 10px; grid-template-columns: 38px minmax(0, 1fr) 20px; }
+    .cb-row:hover { padding-left: 10px; }
+    .cb-num { font-size: 24px; }
+    .cb-name { font-size: 18px; }
+    .cb-sub { font-size: 13px; line-height: 1.45; }
+
+    /* 顶栏两层化：上行[目录 + 备份 + 期次]永不遮挡，下行[4大模块Tab]完整常驻 */
+    .inner-header {
+      height: auto; padding: 8px 12px 6px;
+      flex-wrap: wrap; gap: 6px 8px; align-items: center;
+    }
+    .ih-left { display: contents; }
+    .home-btn { order: 1; padding: 5px 10px; font-size: 12.5px; flex-shrink: 0; }
+    .ih-right {
+      order: 2; margin-left: auto; gap: 6px;
+      min-width: 0; max-width: calc(100% - 76px);
+    }
+    .hdr-backup-btn { padding: 5px 8px; font-size: 12px; gap: 4px; flex-shrink: 0; }
+    .ih-right .issue-select {
+      font-size: 12px; padding: 5px 6px; min-width: 0; max-width: 144px;
+      flex-shrink: 1; overflow: hidden; text-overflow: ellipsis;
+    }
+    .top-tabs {
+      order: 3; flex: 0 0 100%; width: 100%;
+      padding-top: 6px; border-top: 1px solid var(--border);
+      gap: 4px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .top-tabs::-webkit-scrollbar { display: none; }
+    .top-tab { padding: 5.5px 10px; font-size: 13px; gap: 5px; flex-shrink: 0; }
+
+    /* 01 报头与筛选栏彻底分块，根治按钮叠压 */
+    .editorial-head { padding: 14px 15px; margin-bottom: 12px; gap: 10px; }
+    .hero-title { font-size: 23px; }
+    .sab-rail { padding-top: 10px; gap: 5px; }
+    .sab-row { font-size: 12.5px; }
+    .page-sec-head { padding: 14px 15px; margin-bottom: 14px; }
+    .page-sec-head h1 { font-size: 24px; }
+    .page-sec-head .sec-art { display: none; }
+
+    .filter-shell { padding: 11px 12px; gap: 10px; margin-bottom: 14px; }
+    .f-row-top { flex-direction: column; align-items: stretch; gap: 9px; flex-wrap: nowrap; }
+    .chips-stretch {
+      width: 100%; min-width: 0; flex: none;
+      grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+    }
+    .chips-stretch .tog:first-child { grid-column: 1 / -1; }
+    .tog { padding: 7.5px 6px; font-size: 12.5px; }
+    .right-tools { width: 100%; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+    .mini-search.open { width: 132px; }
+    .f-row-sub { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .hit-badge { text-align: center; }
+
+    /* 个股卡片与报价区左对齐、零拥挤 */
+    .s-card { padding: 15px 14px; }
+    .s-top { gap: 10px; }
+    .s-tkr { font-size: 20px; }
+    .s-zh { font-size: 17px; }
+    .px-wrap { width: 100%; justify-content: space-between; gap: 10px; }
+    .px-col { text-align: left; min-width: 0; flex: 1; }
+    .px-big { font-size: 21px; }
+    .chg-strip { justify-content: flex-start; flex-wrap: wrap; gap: 4px 10px; }
+    .star-btn { width: 40px; height: 40px; flex-shrink: 0; }
+
+    /* 全站容器与详情页零横向溢出 */
+    .macro-card, .info-card, .t-panel, .p4-card, .chart-card, .ipo-card, .lead-card, .kol-card { padding: 15px 14px; }
+    .theme-etf-block { padding: 14px 12px; }
+    .sector-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .etf-card { min-width: 0; padding: 14px 14px; }
+    .etf-card .chg-strip { flex-wrap: wrap; gap: 4px 10px; }
+    .bpp-grid { grid-template-columns: minmax(0, 1fr); }
+    .detail-hero { padding: 16px 14px; gap: 12px; }
+    .dh-main { min-width: 0 !important; width: 100%; }
+    .dh-price { min-width: 0 !important; width: 100%; text-align: left !important; }
+    .hero-emblem { width: 40px; height: 40px; border-radius: 10px; }
+    .perf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 9px; }
+    .pf-tile { padding: 11px 12px; }
+    .pf-tile .v { font-size: 18px; }
+
+    /* 宽幅信息图（02 四象限 + 03 IPO 全景）手机端保持 640px 清晰宽幅，支持流畅横滑 */
+    .svg-scroll-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -4px; padding: 2px 4px 8px; }
+    .svg-scroll-wrap .wide-svg { width: 640px !important; min-width: 640px; height: auto; }
+    .mobile-swipe-hint { display: block; font-size: 11.5px; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
+    .quad-hover-bar { flex-direction: column; align-items: flex-start; gap: 8px; }
+  }
+
+  @media (max-width: 640px) {
+    .idx-grid { grid-template-columns: minmax(0, 1fr); gap: 11px; }
+    .heat-lbl-full { display: none; }
+    .heat-lbl-short { display: inline; }
+  }
 </style>
 </head>
 <body>
@@ -854,7 +989,8 @@
             <button class="btn" id="btnQuadBlind" onclick="toggleQuadBlind()">+ 叠加 6 只盲区雷达</button>
           </div>
         </div>
-        <div id="etfQuadrantWrap"></div>
+        <div class="mobile-swipe-hint">← 左右滑动查看完整四象限图 · 轻点气泡看下方详情 →</div>
+        <div id="etfQuadrantWrap" class="svg-scroll-wrap"></div>
         <div class="quad-legend" id="quadLegend"></div>
         <div class="quad-hover-bar" id="quadHoverBar"></div>
       </div>
@@ -886,7 +1022,8 @@
             <span style="display:inline-flex;align-items:center;gap:5px;"><span class="dot" style="background:#0d9488;margin-right:0;"></span>一级 VC 风向</span>
           </div>
         </div>
-        <div id="ipoOverviewChart"></div>
+        <div class="mobile-swipe-hint">← 左右滑动查看完整 IPO 图谱 · 轻点气泡看下方详情 →</div>
+        <div id="ipoOverviewChart" class="svg-scroll-wrap"></div>
         <div class="quad-hover-bar" id="ipoMapHoverBar"></div>
       </div>
 
@@ -986,6 +1123,9 @@ let quadXMode = "dd";
 let quadShowBlind = false;
 let leadFilter = "ALL";
 let expandedHeatBucket = null;
+let mobileSideOpen = false;
+let lastTappedQuadSym = null;
+let lastTappedIpoId = null;
 
 const DEFAULT_NAV = { kind: "ALL", value: "ALL", label: "2027 年美股精选标的" };
 let nav = { ...DEFAULT_NAV };
@@ -1467,13 +1607,32 @@ function openSection(sec, resetIfAlready=false) {
 }
 
 /* ===== 左侧筛选栏 ===== */
+function toggleMobileSide() {
+  mobileSideOpen = !mobileSideOpen;
+  const el = document.getElementById("workSide");
+  if (el) el.classList.toggle("open", mobileSideOpen);
+  const act = document.getElementById("mstActTxt");
+  if (act) act.textContent = mobileSideOpen ? "收起 ▴" : "切换赛道 ▾";
+}
+
 function renderWorkSide() {
   const sN = STOCKS.filter(s => s.grade === "S").length;
   const aN = STOCKS.filter(s => s.grade === "A").length;
   const bN = STOCKS.filter(s => s.grade === "B").length;
   const isAct = (k, v) => nav.kind === k && nav.value === v;
+  const currLbl = nav.kind === "ALL" ? `全部精选标的 (${STOCKS.length})` : nav.label;
 
-  document.getElementById("workSide").innerHTML = `
+  const sideEl = document.getElementById("workSide");
+  sideEl.classList.toggle("open", mobileSideOpen);
+  sideEl.innerHTML = `
+    <button class="mobile-side-toggle" type="button" onclick="toggleMobileSide()">
+      <span class="mst-left">
+        <span class="svg-ic" style="color:var(--accent);">${ic("layers", 15)}</span>
+        <span class="mst-name">${currLbl}</span>
+      </span>
+      <span class="mst-act" id="mstActTxt">${mobileSideOpen ? "收起 ▴" : "切换赛道 ▾"}</span>
+    </button>
+    <div class="work-side-body">
     <div class="side-item top-all ${isAct('ALL','ALL')?'active':''}" onclick="goHomeAll()">
       <span>全部精选标的</span><span class="cnt num">${STOCKS.length}</span>
     </div>
@@ -1512,6 +1671,7 @@ function renderWorkSide() {
         </div>
       `;
     }).join("")}
+    </div>
   `;
 }
 
@@ -1524,6 +1684,7 @@ function resetFiltersUI() {
 }
 function goHomeAll() {
   nav = { ...DEFAULT_NAV };
+  mobileSideOpen = false;
   resetFiltersUI();
   openSection("work");
   renderWorkSide();
@@ -1531,6 +1692,7 @@ function goHomeAll() {
 }
 function selectNav(kind, value, label) {
   nav = { kind, value, label };
+  mobileSideOpen = false;
   openSection("work");
   renderWorkSide();
   renderWorkspace(true);
@@ -1831,7 +1993,7 @@ function svgCatalystTimeline(s) {
   const col = rng.hard ? "#e11d48" : (cssVar("--accent") || "#3b5bdb");
   const teal = cssVar("--green") || "#0d9488";
 
-  let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">`;
+  let svg = `<svg class="wide-svg" viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">`;
   svg += `<defs><linearGradient id="tlGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="${col}"/><stop offset="100%" stop-color="${teal}"/></linearGradient></defs>`;
   svg += `<rect x="10" y="18" width="106" height="22" rx="11" fill="#f1f5f9" stroke="#cbd5e1"/>`;
   svg += `<text x="63" y="33" text-anchor="middle" font-size="10.2" font-weight="800" fill="#334155">${s.divergenceType} · 回撤${s.drawdownPct}%</text>`;
@@ -1912,7 +2074,7 @@ function svgQuarterlyRevChart(s) {
   const maxV = Math.max(...all.map(b => Math.abs(b.val || 0)), 1);
   const gap = (W - 24) / all.length;
   const bw = Math.min(44, gap * 0.62);
-  let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">`;
+  let svg = `<svg class="wide-svg" viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">`;
   if (act.length && est.length) {
     const sx = 12 + act.length * gap;
     svg += `<line x1="${sx}" y1="12" x2="${sx}" y2="${H-18}" stroke="#cbd5e1" stroke-dasharray="4 4"/>`;
@@ -1940,7 +2102,7 @@ function svgFcfChart(s) {
   const hasNeg = arr.some(v => v < 0), hasPos = arr.some(v => v > 0);
   const zeroY = (hasNeg && hasPos) ? padT + (H - padT - padB) * 0.56 : (hasNeg ? padT + 12 : H - padB);
   const scaleUp = zeroY - padT - 12, scaleDn = (H - padB) - zeroY - 12;
-  let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">`;
+  let svg = `<svg class="wide-svg" viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">`;
   svg += `<line x1="20" y1="${zeroY}" x2="${W-20}" y2="${zeroY}" stroke="#94a3b8"/>`;
   arr.forEach((v, i) => {
     const x = 52 + i * 116, isPos = v >= 0;
@@ -1997,9 +2159,9 @@ function openStockDetail(tkr, keepScroll=false) {
     </div>
 
     <div class="detail-hero">
-      <div style="display:flex;gap:14px;align-items:flex-start;flex:1;min-width:340px;">
+      <div class="dh-main" style="display:flex;gap:14px;align-items:flex-start;flex:1;min-width:340px;">
         <div class="hero-emblem">${ic(tIc, 22)}</div>
-        <div>
+        <div style="min-width:0;flex:1;">
           <div style="display:flex;align-items:center;gap:11px;flex-wrap:wrap;">
             <span class="grade g-${s.grade}" style="width:34px;height:34px;font-size:16px;">${s.grade}</span>
             <span class="num" style="font-size:29px;font-weight:800;">${s.ticker}</span>
@@ -2013,7 +2175,7 @@ function openStockDetail(tkr, keepScroll=false) {
           </div>
         </div>
       </div>
-      <div style="text-align:right;min-width:220px;flex-shrink:0;">
+      <div class="dh-price" style="text-align:right;min-width:220px;flex-shrink:0;">
         <div class="num" style="font-size:31px;font-weight:800;">$${s.price} <span style="font-size:17px;color:${s.drawdownPct<=-35?'var(--accent)':'var(--green)'};">(${s.drawdownPct}%)</span></div>
         ${rangeBarHTML(s.yearLow, s.yearHigh, s.pos52wPct)}
       </div>
@@ -2212,7 +2374,7 @@ function renderEtfQuadrant() {
     }
   }
 
-  let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">`;
+  let svg = `<svg class="wide-svg" viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">`;
   svg += `<rect x="${padL}" y="${padT}" width="${(midX-padL).toFixed(1)}" height="${(zeroY-padT).toFixed(1)}" fill="#f0fdfa" opacity="0.72"/>`;
   svg += `<rect x="${midX.toFixed(1)}" y="${padT}" width="${(W-padR-midX).toFixed(1)}" height="${(zeroY-padT).toFixed(1)}" fill="#edf2ff" opacity="0.65"/>`;
   svg += `<rect x="${padL}" y="${zeroY.toFixed(1)}" width="${(midX-padL).toFixed(1)}" height="${(H-padB-zeroY).toFixed(1)}" fill="#fffbeb" opacity="0.68"/>`;
@@ -2246,7 +2408,7 @@ function renderEtfQuadrant() {
     const sym = it.e.symbol;
     const dash = it.e._isBlind ? `stroke-dasharray="4 3"` : "";
     svg += `
-      <g class="quad-bubble" onclick="openEtfDetail('${sym}')" onmouseenter="hoverQuad('${sym}')">
+      <g class="quad-bubble" onclick="clickQuad('${sym}')" onmouseenter="hoverQuad('${sym}')">
         <circle class="b-ring" cx="${it.x.toFixed(1)}" cy="${it.y.toFixed(1)}" r="${it.r.toFixed(1)}" fill="${it.col}" fill-opacity="${it.e._isBlind?'0.14':'0.22'}" stroke="${it.col}" stroke-width="2" ${dash}/>
         <circle cx="${it.x.toFixed(1)}" cy="${it.y.toFixed(1)}" r="3" fill="${it.col}"/>
       </g>
@@ -2258,10 +2420,20 @@ function renderEtfQuadrant() {
     if (dist > it.r + 14) {
       svg += `<line x1="${it.x.toFixed(1)}" y1="${it.y.toFixed(1)}" x2="${it.lx.toFixed(1)}" y2="${(it.ly - 3).toFixed(1)}" stroke="#cbd5e1" stroke-width="1"/>`;
     }
-    svg += `<text class="quad-bubble" onclick="openEtfDetail('${sym}')" onmouseenter="hoverQuad('${sym}')" x="${it.lx.toFixed(1)}" y="${it.ly.toFixed(1)}" text-anchor="middle" font-size="11.2" font-weight="800" fill="${it.e._isBlind?'#92400e':'#0f172a'}" stroke="#ffffff" stroke-width="3.2" paint-order="stroke">${sym}</text>`;
+    svg += `<text class="quad-bubble" onclick="clickQuad('${sym}')" onmouseenter="hoverQuad('${sym}')" x="${it.lx.toFixed(1)}" y="${it.ly.toFixed(1)}" text-anchor="middle" font-size="11.2" font-weight="800" fill="${it.e._isBlind?'#92400e':'#0f172a'}" stroke="#ffffff" stroke-width="3.2" paint-order="stroke">${sym}</text>`;
   });
   svg += `</svg>`;
   document.getElementById("etfQuadrantWrap").innerHTML = svg;
+}
+
+function clickQuad(sym) {
+  if (window.innerWidth <= 768 && lastTappedQuadSym !== sym) {
+    lastTappedQuadSym = sym;
+    hoverQuad(sym);
+    return;
+  }
+  lastTappedQuadSym = null;
+  openEtfDetail(sym);
 }
 
 function hoverQuad(sym) {
@@ -2275,7 +2447,7 @@ function hoverQuad(sym) {
   bar.classList.add("show");
   bar.innerHTML = `
     <span><strong class="num" style="color:var(--accent);font-size:15px;">${e.symbol}</strong> · <strong>${e.nameZh}</strong> ${e.group==='blindspot'?'<span class="pill p-event" style="margin-left:4px;">盲区雷达</span>':''}</span>
-    <span class="num">回撤 <strong>${e.drawdownPct}%</strong> ｜ 3月 ${fmtPct(e.chg3mPct)} ｜ 1年 ${fmtPct(e.chg1yPct)} ｜ ${reps}</span>
+    <span class="num" style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">回撤 <strong>${e.drawdownPct}%</strong> ｜ 3月 ${fmtPct(e.chg3mPct)} ｜ 1年 ${fmtPct(e.chg1yPct)} ｜ ${reps} <button class="btn-back" style="font-size:12px;padding:3px 9px;" onclick="openEtfDetail('${sym}')">查看详情 →</button></span>
   `;
 }
 
@@ -2373,9 +2545,9 @@ function openEtfDetail(sym) {
     </div>
 
     <div class="detail-hero" style="--d-col:${lineCol};">
-      <div style="display:flex;gap:14px;align-items:flex-start;flex:1;min-width:300px;">
+      <div class="dh-main" style="display:flex;gap:14px;align-items:flex-start;flex:1;min-width:300px;">
         <div class="hero-emblem">${ic(ETF_ICON[e.symbol] || "pie", 22)}</div>
-        <div>
+        <div style="min-width:0;flex:1;">
           <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
             <span class="num" style="font-size:29px;font-weight:800;">${e.symbol}</span>
             <span style="font-size:22px;font-weight:800;color:var(--ink-2);">${e.nameZh}</span>
@@ -2384,7 +2556,7 @@ function openEtfDetail(sym) {
           <div style="font-size:14px;color:var(--muted);margin-top:6px;">${e.track}</div>
         </div>
       </div>
-      <div style="text-align:right;min-width:220px;flex-shrink:0;">
+      <div class="dh-price" style="text-align:right;min-width:220px;flex-shrink:0;">
         <div class="num" style="font-size:30px;font-weight:800;">$${e.price} <span style="font-size:17px;color:var(--accent);">(${e.drawdownPct}%)</span></div>
         ${rangeBarHTML(e.yearLow, e.yearHigh, e.pos52wPct)}
       </div>
@@ -2450,7 +2622,7 @@ function renderIpoOverviewChart() {
   const xOf = f => padL + f * plotW;
   const yOf = f => padT + (1 - f) * plotH;
 
-  let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">`;
+  let svg = `<svg class="wide-svg" viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">`;
   const bands = [
     { x1: 0, x2: 0.36, lbl: "2027 H1", bg: "#edf2ff" },
     { x1: 0.36, x2: 0.68, lbl: "2027 H2", bg: "#f8fafc" },
@@ -2483,7 +2655,7 @@ function renderIpoOverviewChart() {
     const shortName = x.name.split("（")[0].split(" / ")[0];
     const lblY = ex.lblPos === "bottom" ? (cy + r + 16) : (cy - r - 8);
     svg += `
-      <g class="quad-bubble" onclick="openIpoDetail('${x.id}')" onmouseenter="hoverIpoMap('${x.id}')">
+      <g class="quad-bubble" onclick="clickIpoMap('${x.id}')" onmouseenter="hoverIpoMap('${x.id}')">
         <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="#ffffff"/>
         <circle class="b-ring" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${col}" fill-opacity="0.16" stroke="${col}" stroke-width="2.2" ${isMega?'':'stroke-dasharray="4 3"'}/>
         <text x="${cx.toFixed(1)}" y="${(cy + 4).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${col}">${allPool.length}只</text>
@@ -2495,6 +2667,16 @@ function renderIpoOverviewChart() {
   document.getElementById("ipoOverviewChart").innerHTML = svg;
 }
 
+function clickIpoMap(id) {
+  if (window.innerWidth <= 768 && lastTappedIpoId !== id) {
+    lastTappedIpoId = id;
+    hoverIpoMap(id);
+    return;
+  }
+  lastTappedIpoId = null;
+  openIpoDetail(id);
+}
+
 function hoverIpoMap(id) {
   const x = APP.ipos.find(i => i.id === id);
   if (!x) return;
@@ -2504,7 +2686,7 @@ function hoverIpoMap(id) {
   bar.classList.add("show");
   bar.innerHTML = `
     <span><strong>${x.name}</strong> · <span class="num" style="color:var(--accent);font-weight:800;">${x.valuation}</span> · ${ex.windowLbl || x.status}</span>
-    <span><span class="pill ${x.rhythmType==='warn'?'p-warn':'p-buy'}">${x.rhythmTag}</span> <strong class="num" style="margin-left:6px;color:var(--accent);">映射 ${allPool.length} 只 →</strong></span>
+    <span style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;"><span class="pill ${x.rhythmType==='warn'?'p-warn':'p-buy'}">${x.rhythmTag}</span> <button class="btn-back" style="font-size:12px;padding:3px 9px;" onclick="openIpoDetail('${x.id}')">深度穿透 ${allPool.length} 只 →</button></span>
   `;
 }
 
@@ -2779,7 +2961,7 @@ function renderSocialCrowdCompact() {
       <div class="heat-bar-track num">
         ${buckets.map(b => {
           const pct = (b.items.length / total * 100);
-          return `<div class="heat-seg" style="width:${pct.toFixed(1)}%;background:${b.hex};" onclick="toggleHeatBucketPreview('${b.key}')">${b.title} ${b.items.length}只 (${Math.round(pct)}%)</div>`;
+          return `<div class="heat-seg" style="width:${pct.toFixed(1)}%;background:${b.hex};" onclick="toggleHeatBucketPreview('${b.key}')"><span class="heat-lbl-full">${b.title} ${b.items.length}只 (${Math.round(pct)}%)</span><span class="heat-lbl-short">${Math.round(pct)}%</span></div>`;
         }).join("")}
       </div>
 
