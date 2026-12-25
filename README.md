@@ -1,3 +1,3 @@
-# 2027 US Equity Alpha Radar
+# ALPHA 2027 · US Equity Outlook Radar
 
-Static public dashboard for 2027 US stock Alpha watchlist & primary-market IPO mapping.
+Weekly archived static snapshots for 2027 US equity Alpha watchlist & IPO mapping.
