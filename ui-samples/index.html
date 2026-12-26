@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALPHA 2027 · 三套动态 UI 风格实景对比</title>
+<style>
+body { margin:0; font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif; background:#f4f7fc; color:#0f172a; padding:42px 20px; }
+.box { max-width:960px; margin:0 auto; }
+h1 { font-size:28px; margin-bottom:8px; }
+p { color:#64748b; margin-bottom:28px; font-size:14.5px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:18px; }
+a.card { text-decoration:none; color:inherit; background:#fff; border:1px solid #e2e8f0; border-radius:18px; padding:22px; display:flex; flex-direction:column; gap:10px; transition:all .2s; box-shadow:0 4px 14px rgba(15,23,42,.05); }
+a.card:hover { transform:translateY(-4px); border-color:#3b5bdb; box-shadow:0 14px 30px rgba(59,91,219,.14); }
+.swatch { height:64px; border-radius:12px; }
+.t { font-size:18px; font-weight:800; }
+.d { font-size:13.5px; color:#475569; line-height:1.58; }
+.go { margin-top:auto; font-size:13px; font-weight:800; color:#3b5bdb; }
+</style></head><body>
+<div class="box">
+  <h1>ALPHA 2027 · 三套动态视觉与交互 Sample 实景对比</h1>
+  <p>每套均接入你当前池内真实数据，包含动态扫描雷达、弹簧滑动 Tab、磨砂自定义下拉、微光聚光灯卡片与流动传导光束，点开直接体验手感。</p>
+  <div class="grid">
+    <a class="card" href="sample-a.html">
+      <div class="swatch" style="background:linear-gradient(135deg,#eef3ff,#3b5bdb);"></div>
+      <div class="t">方案 A · 晴雾蓝白动态雷达</div>
+      <div class="d">延续你偏爱的清爽蓝白轻金融底色，全面注入动态扫描雷达、3D 视差、弹簧滑块与微光卡片质感。</div>
+      <div class="go">点击体验实景 →</div>
+    </a>
+    <a class="card" href="sample-b.html">
+      <div class="swatch" style="background:linear-gradient(135deg,#070b14,#6366f1 65%,#2dd4bf);"></div>
+      <div class="t">方案 B · 午夜 Alpha 霓虹终端</div>
+      <div class="d">深邃黑曜玻璃 + 荧光青/靛蓝雷达与聚光灯光晕，极具对冲基金前沿情报终端气场。</div>
+      <div class="go">点击体验实景 →</div>
+    </a>
+    <a class="card" href="sample-c.html">
+      <div class="swatch" style="background:linear-gradient(135deg,#fafafa 48%,#111827 52%,#10b981);"></div>
+      <div class="t">方案 C · 霜白极简日/夜双栖台</div>
+      <div class="d">极致克制留白 + 翡翠点缀，顶栏一键在日间霜白与午夜暗黑间丝滑切换，兼顾研报与夜盘。</div>
+      <div class="go">点击体验实景 →</div>
+    </a>
+  </div>
+</div></body></html>
